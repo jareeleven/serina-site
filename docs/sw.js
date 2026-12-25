@@ -1,5 +1,5 @@
 /* Serina PWA Service Worker - installable theme */
-const CACHE = 'serina-v2';
+const CACHE = 'serina-v3';
 const PRECACHE = [
   './',
   './index.html',

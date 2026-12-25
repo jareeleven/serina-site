@@ -1,5 +1,6 @@
 :root{--green:#0f3b2a;--deep:#08251a;--white:#fdfcf8;--cream:#f5efdf;--wheat:#e8b23a;--tomato:#c8432b;--leaf:#5d8a3c;--ink:#17231d;--muted:#5c6b62;--r:22px;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{font-family:Manrope,system-ui,sans-serif;background:var(--white);color:var(--ink);line-height:1.65;overflow-x:hidden}
 [dir=rtl] body{font-family:Tajawal,system-ui,sans-serif}
