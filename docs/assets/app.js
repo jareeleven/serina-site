@@ -211,20 +211,24 @@ let deferredPrompt;
 const installBtn = document.createElement('button');
 installBtn.className = 'btn line install-app';
 installBtn.type = 'button';
-installBtn.hidden = true;
-installBtn.style.marginLeft = '8px';
-installBtn.style.padding = '9px 14px';
-installBtn.style.fontSize = '.82rem';
+installBtn.hidden = false;
+installBtn.style.padding = '10px 16px';
+installBtn.style.fontSize = '.84rem';
+installBtn.style.whiteSpace = 'nowrap';
 const setInstallLabel = () => { installBtn.textContent = (C && C.lang==='ar') ? '????? ???????' : (C && C.lang==='en') ? 'Install app' : 'Installer l\u2019app'; };
 setInstallLabel();
 const burger = document.querySelector('.burger');
 if (burger && burger.parentNode) burger.parentNode.insertBefore(installBtn, burger);
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; installBtn.hidden = false; });
 installBtn.addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  try { await deferredPrompt.userChoice; } catch {}
-  deferredPrompt = null; installBtn.hidden = true;
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch {}
+    deferredPrompt = null; return;
+  }
+  // fallback: guide user
+  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(isIos ? "Sur iPhone/iPad : touchez Partager puis \"Sur l'?cran d'accueil\"." : "Pour installer : ouvrez le menu du navigateur puis choisissez \"Installer l'application\" / \"Ajouter ? l'?cran d'accueil\".");
 });
 window.addEventListener('appinstalled', () => { installBtn.hidden = true; deferredPrompt = null; });
 
