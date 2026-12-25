@@ -427,6 +427,8 @@ addEventListener('scroll', () => { topBtn.classList.toggle('show', scrollY > 500
     const dialSel = document.createElement('select'); dialSel.name='indicatif';
     dialSel.style.fontWeight = '700';
     COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.dial; o.textContent=c.iso3 + ' ' + c.dial; o.dataset.code=c.code; if(c.code==='DZ') o.selected=true; dialSel.appendChild(o); });
+    // capture original label BEFORE moving input
+    const telLabel = telInput ? telInput.closest('label') : null;
     // move existing tel input into row
     const telWrap = document.createElement('div');
     if (telInput) {
@@ -436,9 +438,6 @@ addEventListener('scroll', () => { topBtn.classList.toggle('show', scrollY > 500
     }
     phoneRow.append(dialSel, telWrap);
     phoneLabel.appendChild(phoneRow);
-
-    // replace original telephone label
-    const telLabel = telInput ? telInput.closest('label') : null;
 
     // hide original pays input but keep it for submission
     paysInput.type = 'hidden';
