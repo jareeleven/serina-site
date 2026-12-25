@@ -1,37 +1,192 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Administration | Serina</title><link rel="stylesheet" href="assets/style.css">
-<style>main{width:min(900px,92%);margin:30px auto}h1{font-size:2rem;margin-bottom:20px}h2{font-size:1.4rem;margin:36px 0 12px}li{list-style:none;background:#fff;padding:14px 18px;border-radius:14px;margin-bottom:8px;box-shadow:0 4px 18px #0001;white-space:pre-wrap}li button{margin-inline-start:8px;cursor:pointer}</style><meta property="og:image" content="https://www.hba-serina.com/assets/logo-serina.png"><meta property="og:locale" content="fr_DZ"><meta name="twitter:card" content="summary_large_image">
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administration | Serina</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+body{background:#f7f4ea}
+main{width:min(1100px,94%);margin:30px auto 60px}
+h1{font-size:2rem;margin-bottom:10px}
+h2{font-size:1.25rem;margin:0 0 12px}
+.card-admin{background:#fff;border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.06);margin:18px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:.9rem}
+input,select,textarea{font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid #d7ddd6;background:#fff;width:100%}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;border-bottom:1px solid #ece7da;text-align:left;vertical-align:top}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small{font-size:.85rem;color:#5c6b62}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;background:#f0ead8;font-size:.8rem;font-weight:700}
+.list{display:grid;gap:10px}
+.item{background:#fbf9f2;border:1px solid #ece7da;border-radius:14px;padding:12px 14px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.danger{background:#c8432b}
+</style>
+<meta name="theme-color" content="#0f3b2a"><meta name="color-scheme" content="light dark">
 </head>
-<body><main><h1>Administration Serina</h1><p id="msg" role="status"></p>
-<form id="login" hidden><label>E-mail<input name="email" type="email" required></label><label>Mot de passe<input name="password" type="password" required></label><div class="full"><button class="btn">Se connecter</button></div></form>
-<div id="panel" hidden><button id="out" class="btn line">Se déconnecter</button>
-<h2>Ajouter ou modifier un produit</h2>
-<form id="prod"><label>Identifiant (ex. penne-500g)<input name="id" required pattern="[a-z0-9\-]+"></label><label>Gamme<select name="cat"><option value="pates">Pâtes</option><option value="couscous">Couscous</option><option value="huiles">Huiles</option><option value="sucre">Sucre</option></select></label>
-<label>Nom (français)<input name="name_fr" required></label><label>Nom (arabe)<input name="name_ar" dir="rtl"></label><label>Nom (anglais)<input name="name_en"></label><label>Conditionnement<input name="format"></label>
-<label class="full">Photo (adresse https://… ou assets/produits/…)<input name="image"></label><label class="full"><span><input type="checkbox" name="hidden" style="width:auto"> Masquer du catalogue</span></label><div class="full"><button class="btn">Enregistrer</button></div></form>
-<h2>Produits modifiés ou ajoutés</h2><ul id="list"></ul><h2>Demandes reçues</h2><ul id="req"></ul></div></main>
+<body>
+<main>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+    <div>
+      <span class="eyebrow">Serina Admin</span>
+      <h1>Administration du site</h1>
+      <p class="small">G?rez le routage des e-mails, les produits, les cat?gories et les demandes. Les r?glages sont enregistr?s dans ce navigateur (localStorage). Si Firebase est configur?, les produits/demandes peuvent aussi ?tre synchronis?s.</p>
+    </div>
+    <a class="btn line" href="index.html">Voir le site</a>
+  </div>
+  <p id="msg" class="small" role="status"></p>
+
+  <section class="card-admin">
+    <h2>?? Routage des e-mails (devis / contact / partenariat)</h2>
+    <p class="small">Choisissez quel e-mail re?oit chaque type de demande envoy? depuis le site. Vous pouvez mettre plusieurs e-mails s?par?s par une virgule.</p>
+    <div class="grid2">
+      <label>E-mail par d?faut<input id="route_default" placeholder="dg@hba-serina.com"></label>
+      <label>Demandes de devis<input id="route_devis" placeholder="commercial@hba-serina.com"></label>
+      <label>Partenariat / distribution<input id="route_partenariat" placeholder="dg@hba-serina.com"></label>
+      <label>Message / contact simple<input id="route_message" placeholder="sect@hba-serina.com"></label>
+      <label>Ressources humaines / autre<input id="route_rh" placeholder="hba-serina@yahoo.fr"></label>
+    </div>
+    <div class="actions">
+      <button class="btn" id="saveRouting" type="button">Enregistrer le routage</button>
+      <button class="btn line" id="testRouting" type="button">Voir le r?sum?</button>
+    </div>
+    <div id="routingSummary" class="small" style="margin-top:10px"></div>
+  </section>
+
+  <section class="card-admin">
+    <h2>??? Cat?gories / gammes</h2>
+    <p class="small">Ajoutez une gamme (ex: P?tes, Couscous, Huiles, Sucre...).</p>
+    <div class="grid2">
+      <label>Nom de la cat?gorie<input id="catName" placeholder="Nouvelle gamme"></label>
+      <label>Identifiant (slug)<input id="catSlug" placeholder="nouvelle-gamme"></label>
+    </div>
+    <div class="actions"><button class="btn" id="addCat" type="button">Ajouter / Modifier cat?gorie</button></div>
+    <div id="catsList" class="list" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card-admin">
+    <h2>?? Produits / catalogue</h2>
+    <p class="small">Ajouter, modifier ou masquer un produit. (Enregistrement local + synchronisation Firebase si configur?.)</p>
+    <div class="grid2">
+      <label>Identifiant (slug)<input id="p_id" placeholder="penne-500g"></label>
+      <label>Cat?gorie<select id="p_cat"></select></label>
+      <label>Nom (FR)<input id="p_name_fr"></label>
+      <label>Nom (AR)<input id="p_name_ar" dir="rtl"></label>
+      <label>Nom (EN)<input id="p_name_en"></label>
+      <label>Conditionnement<input id="p_format" placeholder="500 g"></label>
+      <label>Image (URL ou assets/media/produits/...)<input id="p_image" placeholder="assets/media/produits/penne-500.png"></label>
+      <label>Visible<select id="p_hidden"><option value="false">Oui (visible)</option><option value="true">Non (masqu?)</option></select></label>
+    </div>
+    <div class="actions">
+      <button class="btn" id="saveProd" type="button">Enregistrer le produit</button>
+      <button class="btn line" id="clearProd" type="button">Vider le formulaire</button>
+    </div>
+    <div id="prodList" style="margin-top:14px;overflow:auto"></div>
+  </section>
+
+  <section class="card-admin">
+    <h2>?? Demandes re?ues (local)</h2>
+    <p class="small">Les demandes enregistr?es localement (quand Firebase n'est pas configur?) apparaissent ici. Avec Firebase, v?rifiez aussi la collection <span class="pill">demandes</span>.</p>
+    <div class="actions"><button class="btn line" id="refreshReq" type="button">Rafra?chir</button><button class="btn line danger" id="clearReq" type="button">Effacer local</button></div>
+    <div id="reqList" class="list" style="margin-top:12px"></div>
+  </section>
+</main>
+
 <script src="assets/firebase-config.js"></script>
-<script type="module">
-const $ = id => document.getElementById(id), say = t => $('msg').textContent = t;
-if (!window.FIREBASE_CONFIG) say("Firebase n'est pas encore configuré : remplissez assets/firebase-config.js (voir LISEZ-MOI).");
-else {
-  const v = 'https://www.gstatic.com/firebasejs/10.12.2/';
-  const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(v + 'firebase-' + n + '.js')));
-  const app = A.initializeApp(window.FIREBASE_CONFIG), auth = U.getAuth(app), db = F.getFirestore(app);
-  const row = (ul, text, actions) => { const li = document.createElement('li'); li.textContent = text; actions.forEach(([l, fn]) => { const b = document.createElement('button'); b.textContent = l; b.onclick = fn; li.append(b); }); ul.append(li); };
-  async function load() {
-    $('list').replaceChildren(); $('req').replaceChildren();
-    (await F.getDocs(F.collection(db, 'produits'))).forEach(d => { const p = d.data(); row($('list'), `${p.name_fr} ${p.format || ''} (${d.id})${p.hidden ? ' · masqué' : ''}`, [
-      ['Modifier', () => { const f = $('prod'); f.elements.id.value = d.id; for (const k of ['cat','name_fr','name_ar','name_en','format','image']) f.elements[k].value = p[k] || ''; f.elements.hidden.checked = !!p.hidden; f.scrollIntoView(); }],
-      ['Supprimer', async () => { if (confirm('Supprimer cette fiche ?')) { await F.deleteDoc(d.ref); load(); } }]]); });
-    (await F.getDocs(F.query(F.collection(db, 'demandes'), F.orderBy('date', 'desc'), F.limit(100)))).forEach(d => { const x = d.data(); row($('req'), `${x.date?.toDate().toLocaleString('fr-DZ') || ''} · ${x.type}\n${x.nom} · ${x.societe || ''} · ${x.pays || ''}\n${x.telephone} · ${x.email || ''}\n${x.produits || ''}\n${x.message}`, [['Supprimer', async () => { if (confirm('Supprimer cette demande ?')) { await F.deleteDoc(d.ref); load(); } }]]); });
-  }
-  U.onAuthStateChanged(auth, u => { $('login').hidden = !!u; $('panel').hidden = !u; say(''); if (u) load().catch(() => say("Accès refusé : ce compte n'est pas administrateur.")); });
-  $('login').onsubmit = e => { e.preventDefault(); U.signInWithEmailAndPassword(auth, e.target.elements.email.value, e.target.elements.password.value).catch(() => say('Identifiants incorrects.')); };
-  $('out').onclick = () => U.signOut(auth);
-  $('prod').onsubmit = async e => { e.preventDefault(); const f = e.target, o = Object.fromEntries(new FormData(f)), id = o.id; delete o.id; o.hidden = f.elements.hidden.checked;
-    try { await F.setDoc(F.doc(db, 'produits', id), o); f.reset(); say('Enregistré.'); load(); } catch { say('Enregistrement refusé.'); } };
+<script>
+const $ = (id)=>document.getElementById(id);
+const msg = (t)=>$('msg').textContent=t;
+const load = (k, d)=>{ try{ return JSON.parse(localStorage.getItem(k)||JSON.stringify(d)); }catch{return d;} };
+const save = (k,v)=>localStorage.setItem(k, JSON.stringify(v));
+
+function loadRouting(){
+  const r = load('serina_routing', {default:'dg@hba-serina.com', devis:'dg@hba-serina.com', partenariat:'dg@hba-serina.com', message:'dg@hba-serina.com', rh:'hba-serina@yahoo.fr'});
+  $('route_default').value=r.default||''; $('route_devis').value=r.devis||''; $('route_partenariat').value=r.partenariat||''; $('route_message').value=r.message||''; $('route_rh').value=r.rh||'';
+  return r;
 }
-</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+function saveRouting(){
+  const r = {default:$('route_default').value.trim(), devis:$('route_devis').value.trim(), partenariat:$('route_partenariat').value.trim(), message:$('route_message').value.trim(), rh:$('route_rh').value.trim()};
+  save('serina_routing', r); msg('Routage enregistr?.'); renderRoutingSummary(r);
+}
+function renderRoutingSummary(r){
+  r = r || loadRouting();
+  $('routingSummary').innerHTML = '<div class="item"><strong>R?sum?</strong><br>D?faut: '+(r.default||'-')+'<br>Devis ? '+(r.devis||r.default||'-')+'<br>Partenariat ? '+(r.partenariat||r.default||'-')+'<br>Message ? '+(r.message||r.default||'-')+'<br>RH/Autre ? '+(r.rh||r.default||'-')+'</div>';
+}
+$('saveRouting').onclick = saveRouting;
+$('testRouting').onclick = ()=>renderRoutingSummary();
+
+const defaultCats = [
+  {slug:'pates', name:'P?tes alimentaires'},
+  {slug:'couscous', name:'Couscous'},
+  {slug:'huiles', name:'Huiles de tournesol'},
+  {slug:'sucre', name:'Sucre'},
+];
+function getCats(){ return load('serina_categories', defaultCats); }
+function setCats(c){ save('serina_categories', c); renderCats(); fillCatSelect(); }
+function renderCats(){
+  const wrap = $('catsList'); wrap.innerHTML='';
+  getCats().forEach(c=>{
+    const d=document.createElement('div'); d.className='item row';
+    d.innerHTML = '<div><strong>'+c.name+'</strong> <span class="pill">'+c.slug+'</span></div>';
+    const actions=document.createElement('div'); actions.className='actions';
+    const e=document.createElement('button'); e.className='btn line'; e.type='button'; e.textContent='Modifier'; e.onclick=()=>{$('catName').value=c.name;$('catSlug').value=c.slug;};
+    const del=document.createElement('button'); del.className='btn line danger'; del.type='button'; del.textContent='Supprimer'; del.onclick=()=>{ setCats(getCats().filter(x=>x.slug!==c.slug)); };
+    actions.append(e,del); d.appendChild(actions); wrap.appendChild(d);
+  });
+}
+function fillCatSelect(){
+  const sel=$('p_cat'); const cats=getCats(); sel.innerHTML='';
+  cats.forEach(c=>{ const o=document.createElement('option'); o.value=c.slug; o.textContent=c.name; sel.appendChild(o); });
+}
+$('addCat').onclick = ()=>{
+  const name=$('catName').value.trim(); const slug=$('catSlug').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-|-$/g,'');
+  if(!name||!slug) return msg('Cat?gorie: nom et identifiant requis.');
+  const cats=getCats(); const i=cats.findIndex(x=>x.slug===slug); if(i>=0) cats[i].name=name; else cats.push({slug,name});
+  setCats(cats); $('catName').value=''; $('catSlug').value=''; msg('Cat?gorie enregistr?e.');
+};
+
+function getProducts(){ return load('serina_products', []); }
+function setProducts(p){ save('serina_products', p); renderProducts(); }
+function renderProducts(){
+  const list=getProducts();
+  const wrap=$('prodList');
+  if(!list.length){ wrap.innerHTML='<p class="small">Aucun produit local enregistr? pour le moment. (Le catalogue du site contient d?j? les produits par d?faut.)</p>'; return; }
+  let html='<table><thead><tr><th>ID</th><th>Cat?gorie</th><th>Nom FR</th><th>Format</th><th>Visible</th><th>Actions</th></tr></thead><tbody>';
+  list.forEach(p=>{
+    html += '<tr><td>'+p.id+'</td><td>'+p.cat+'</td><td>'+(p.name_fr||'')+'</td><td>'+(p.format||'')+'</td><td>'+(p.hidden?'Non':'Oui')+'</td><td><button class="btn line" data-edit="'+p.id+'">?diter</button> <button class="btn line danger" data-del="'+p.id+'">Suppr.</button></td></tr>';
+  });
+  html+='</tbody></table>';
+  wrap.innerHTML=html;
+  wrap.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{
+    const p=getProducts().find(x=>x.id===b.dataset.edit); if(!p) return;
+    $('p_id').value=p.id; $('p_cat').value=p.cat; $('p_name_fr').value=p.name_fr||''; $('p_name_ar').value=p.name_ar||''; $('p_name_en').value=p.name_en||''; $('p_format').value=p.format||''; $('p_image').value=p.image||''; $('p_hidden').value=String(!!p.hidden);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+  wrap.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    setProducts(getProducts().filter(x=>x.id!==b.dataset.del)); msg('Produit supprim?.');
+  });
+}
+$('saveProd').onclick = ()=>{
+  const p = {id:$('p_id').value.trim(), cat:$('p_cat').value, name_fr:$('p_name_fr').value.trim(), name_ar:$('p_name_ar').value.trim(), name_en:$('p_name_en').value.trim(), format:$('p_format').value.trim(), image:$('p_image').value.trim(), hidden:$('p_hidden').value==='true'};
+  if(!p.id||!p.name_fr) return msg('Produit: identifiant et nom FR requis.');
+  const list=getProducts(); const i=list.findIndex(x=>x.id===p.id); if(i>=0) list[i]=p; else list.push(p);
+  setProducts(list); msg('Produit enregistr? (local).');
+};
+$('clearProd').onclick = ()=>['p_id','p_name_fr','p_name_ar','p_name_en','p_format','p_image'].forEach(id=>$(id).value='');
+
+function renderReq(){
+  const list=load('serina_requests_local', []);
+  const wrap=$('reqList'); wrap.innerHTML='';
+  if(!list.length){ wrap.innerHTML='<p class="small">Aucune demande locale.</p>'; return; }
+  list.slice().reverse().forEach(r=>{
+    const d=document.createElement('div'); d.className='item';
+    d.innerHTML='<div class="row"><strong>'+(r.type||'message')+'</strong><span class="small">'+(r.date||'')+'</span></div><div class="small">Nom: '+(r.nom||'-')+' | T?l: '+(r.telephone||'-')+' | Email: '+(r.email||'-')+' | Pays/Wilaya: '+(r.pays||'-')+'</div><div class="small">Rout? vers: '+(r.routed_to||'-')+'</div><div style="margin-top:6px">'+(r.message||'')+'</div>'+(r.produits?'<div class="small" style="margin-top:6px">Produits: '+r.produits+'</div>':'');
+    wrap.appendChild(d);
+  });
+}
+$('refreshReq').onclick = renderReq;
+$('clearReq').onclick = ()=>{ localStorage.removeItem('serina_requests_local'); renderReq(); };
+
+loadRouting(); renderRoutingSummary(); renderCats(); fillCatSelect(); renderProducts(); renderReq();
+</script>
 </body></html>

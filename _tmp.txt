@@ -1,0 +1,11 @@
+function showCart() {
+  const box = $('#cart'); if (!box) return; box.replaceChildren();
+  cart.forEach(n => { const b = d.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = n + ' ✕'; b.onclick = () => { cart = cart.filter(x => x !== n); saveCart(); showCart(); }; box.append(b, ' '); });
+  box.parentElement.hidden = !cart.length;
+}
+showCart();
+
+/* catalogue : filtres */
+let filter = location.hash.slice(1) || 'all';
+function apply() {
+  const q = ($('#q')?.value || 

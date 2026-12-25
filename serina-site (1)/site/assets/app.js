@@ -97,12 +97,55 @@ d.addEventListener('click', e => {
   const b = e.target.closest('[data-add]'); if (!b) return;
   const n = b.dataset.add; if (!cart.includes(n)) cart.push(n); saveCart(); b.textContent = C.t.added; showCart();
 });
+/* Cart drawer + FAB */
+const cartFab = document.createElement('button');
+cartFab.className = 'cart-fab'; cartFab.type='button'; cartFab.setAttribute('aria-label','Devis');
+cartFab.innerHTML = '<span aria-hidden="true">&#128722;</span><span class="badge">0</span>';
+document.body.appendChild(cartFab);
+const cartOverlay = document.createElement('div'); cartOverlay.className='cart-overlay'; document.body.appendChild(cartOverlay);
+const cartDrawer = document.createElement('aside'); cartDrawer.className='cart-drawer'; cartDrawer.innerHTML = `
+  <div class="cart-head"><h3 id="cartTitle">Votre demande de devis</h3><button class="cart-close" type="button" aria-label="Fermer">&times;</button></div>
+  <div class="cart-body"><div id="cartDrawerList"></div></div>
+  <div class="cart-foot">
+    <a class="btn" id="cartGo" href="${(window.SERINA&&SERINA.base)||''}contact.html?type=devis">Demander un devis</a>
+    <button class="btn line" type="button" id="cartClear">Vider la liste</button>
+  </div>`;
+document.body.appendChild(cartDrawer);
+const cartBadge = cartFab.querySelector('.badge');
+const cartDrawerList = cartDrawer.querySelector('#cartDrawerList');
+const cartClose = cartDrawer.querySelector('.cart-close');
+const cartClear = cartDrawer.querySelector('#cartClear');
+function openCart(){ cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); }
+function closeCart(){ cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); }
+cartFab.onclick = openCart; cartOverlay.onclick = closeCart; cartClose.onclick = closeCart;
+cartClear.onclick = () => { cart = []; saveCart(); showCart(); };
+
 function showCart() {
-  const box = $('#cart'); if (!box) return; box.replaceChildren();
-  cart.forEach(n => { const b = d.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = n + ' ✕'; b.onclick = () => { cart = cart.filter(x => x !== n); saveCart(); showCart(); }; box.append(b, ' '); });
-  box.parentElement.hidden = !cart.length;
+  const box = $('#cart');
+  if (box) {
+    box.replaceChildren();
+    cart.forEach(n => { const b = d.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = n + ' \u00d7'; b.onclick = () => { cart = cart.filter(x => x !== n); saveCart(); showCart(); }; box.append(b, ' '); });
+    box.parentElement.hidden = !cart.length;
+  }
+  if (cartBadge) { cartBadge.textContent = String(cart.length); cartBadge.style.display = cart.length ? 'grid' : 'none'; }
+  if (cartDrawerList) {
+    cartDrawerList.replaceChildren();
+    if (!cart.length) { const p = d.createElement('p'); p.className='cart-empty'; p.textContent = (C && C.lang==='ar') ? 'Aucun produit ajoute pour le moment.' : (C && C.lang==='en') ? 'No products added yet.' : 'Aucun produit ajoute pour le moment.'; cartDrawerList.append(p); }
+    cart.forEach(n => {
+      const row = d.createElement('div'); row.className='cart-item';
+      const span = d.createElement('span'); span.textContent = n;
+      const del = d.createElement('button'); del.type='button'; del.textContent='\u00d7'; del.onclick = () => { cart = cart.filter(x=>x!==n); saveCart(); showCart(); };
+      row.append(span, del); cartDrawerList.append(row);
+    });
+  }
 }
 showCart();
+
+// auto-open drawer when product added
+d.addEventListener('click', e => {
+  const b = e.target.closest('[data-add]');
+  if (b) setTimeout(openCart, 120);
+}, true);
 
 /* catalogue : filtres */
 let filter = location.hash.slice(1) || 'all';
@@ -159,9 +202,14 @@ $$('form[data-send]').forEach(form => {
     const data = Object.fromEntries(new FormData(form)); delete data.website; data.produits = cart.join(', ');
     const out = $('[role=status]', form);
     try {
+      const routing = (()=>{ try { return Object.assign({}, (window.SERINA_ROUTING||{}), JSON.parse(localStorage.getItem('serina_routing')||'{}')); } catch { return (window.SERINA_ROUTING||{}); } })();
+      const routeEmail = (routing[data.type] || routing.default || C.email || 'dg@hba-serina.com');
+      data.routed_to = routeEmail;
+      data.date = new Date().toLocaleString('fr-DZ');
+      try { const local = JSON.parse(localStorage.getItem('serina_requests_local')||'[]'); local.push(data); localStorage.setItem('serina_requests_local', JSON.stringify(local.slice(-200))); } catch {}
       const f = await firebase();
       if (f) { await f.fs.addDoc(f.fs.collection(f.db, 'demandes'), { ...data, lang: C.lang, date: f.fs.serverTimestamp() }); form.reset(); cart = []; saveCart(); showCart(); out.textContent = C.t.ok; }
-      else { out.textContent = C.t.mail; location.href = `mailto:${C.email}?subject=${encodeURIComponent('[Site Serina] ' + data.type + ' - ' + data.nom)}&body=${encodeURIComponent(Object.entries(data).map(([k, v]) => k + ' : ' + v).join('\n'))}`; }
+      else { out.textContent = C.t.mail; location.href = `mailto:${routeEmail}?subject=${encodeURIComponent('[Site Serina] ' + (data.type||'message') + ' - ' + (data.nom||''))}&body=${encodeURIComponent(Object.entries(data).map(([k, v]) => k + ' : ' + v).join('\n'))}`; }
     } catch { out.textContent = C.t.err + C.email; }
   };
 });
@@ -253,4 +301,161 @@ window.addEventListener('appinstalled', () => { installBtn.hidden = true; deferr
   if(burger) bottom.appendChild(burger);
   bar.insertBefore(top, bar.firstChild);
   bar.appendChild(bottom);
+})();
+
+/* Back to top */
+const topBtn = document.createElement('button');
+topBtn.id = 'topBtn'; topBtn.type='button'; topBtn.setAttribute('aria-label','Retour en haut');
+topBtn.innerHTML = '&#8593;';
+topBtn.onclick = () => window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'});
+document.body.appendChild(topBtn);
+addEventListener('scroll', () => { topBtn.classList.toggle('show', scrollY > 500); }, {passive:true});
+
+
+/* ===== Form: wilayas + countries + phone indicatives ===== */
+(function(){
+  const WILAYAS = [
+"01 - Adrar","02 - Chlef","03 - Laghouat","04 - Oum El Bouaghi","05 - Batna","06 - B?ja?a","07 - Biskra","08 - B?char","09 - Blida","10 - Bouira",
+"11 - Tamanrasset","12 - T?bessa","13 - Tlemcen","14 - Tiaret","15 - Tizi Ouzou","16 - Alger","17 - Djelfa","18 - Jijel","19 - S?tif","20 - Sa?da",
+"21 - Skikda","22 - Sidi Bel Abb?s","23 - Annaba","24 - Guelma","25 - Constantine","26 - M?d?a","27 - Mostaganem","28 - M'Sila","29 - Mascara","30 - Ouargla",
+"31 - Oran","32 - El Bayadh","33 - Illizi","34 - Bordj Bou Arreridj","35 - Boumerd?s","36 - El Tarf","37 - Tindouf","38 - Tissemsilt","39 - El Oued","40 - Khenchela",
+"41 - Souk Ahras","42 - Tipaza","43 - Mila","44 - A?n Defla","45 - Na?ma","46 - A?n T?mouchent","47 - Gharda?a","48 - Relizane",
+"49 - Timimoun","50 - Bordj Badji Mokhtar","51 - Ouled Djellal","52 - B?ni Abb?s","53 - In Salah","54 - In Guezzam","55 - Touggourt","56 - Djanet","57 - El M'Ghair","58 - El Meniaa",
+"59 - Aflou","60 - Barika","61 - Ksar Chellala","62 - Messaad","63 - A?n Oussera","64 - Bou Sa?da","65 - El Abiodh Sidi Cheikh","66 - El Kantara","67 - Bir El Ater","68 - Ksar El Boukhari","69 - El Aricha"
+  ];
+  const COUNTRIES = [
+    {name:"Alg?rie", code:"DZ", dial:"+213", group:"dz"},
+    // Arab countries (except UAE, Morocco)
+    {name:"Tunisie", code:"TN", dial:"+216", group:"arab"},
+    {name:"Libye", code:"LY", dial:"+218", group:"arab"},
+    {name:"?gypte", code:"EG", dial:"+20", group:"arab"},
+    {name:"Mauritanie", code:"MR", dial:"+222", group:"arab"},
+    {name:"Soudan", code:"SD", dial:"+249", group:"arab"},
+    {name:"Somalie", code:"SO", dial:"+252", group:"arab"},
+    {name:"Djibouti", code:"DJ", dial:"+253", group:"arab"},
+    {name:"Comores", code:"KM", dial:"+269", group:"arab"},
+    {name:"Palestine", code:"PS", dial:"+970", group:"arab"},
+    {name:"Liban", code:"LB", dial:"+961", group:"arab"},
+    {name:"Jordanie", code:"JO", dial:"+962", group:"arab"},
+    {name:"Syrie", code:"SY", dial:"+963", group:"arab"},
+    {name:"Irak", code:"IQ", dial:"+964", group:"arab"},
+    {name:"Kowe?t", code:"KW", dial:"+965", group:"arab"},
+    {name:"Arabie saoudite", code:"SA", dial:"+966", group:"arab"},
+    {name:"Y?men", code:"YE", dial:"+967", group:"arab"},
+    {name:"Oman", code:"OM", dial:"+968", group:"arab"},
+    {name:"Qatar", code:"QA", dial:"+974", group:"arab"},
+    {name:"Bahre?n", code:"BH", dial:"+973", group:"arab"},
+    // Africa
+    {name:"Afrique du Sud", code:"ZA", dial:"+27", group:"africa"},
+    {name:"Angola", code:"AO", dial:"+244", group:"africa"},
+    {name:"B?nin", code:"BJ", dial:"+229", group:"africa"},
+    {name:"Botswana", code:"BW", dial:"+267", group:"africa"},
+    {name:"Burkina Faso", code:"BF", dial:"+226", group:"africa"},
+    {name:"Burundi", code:"BI", dial:"+257", group:"africa"},
+    {name:"Cabo Verde", code:"CV", dial:"+238", group:"africa"},
+    {name:"Cameroun", code:"CM", dial:"+237", group:"africa"},
+    {name:"Centrafrique", code:"CF", dial:"+236", group:"africa"},
+    {name:"Tchad", code:"TD", dial:"+235", group:"africa"},
+    {name:"Congo", code:"CG", dial:"+242", group:"africa"},
+    {name:"RDC (Congo)", code:"CD", dial:"+243", group:"africa"},
+    {name:"C?te d'Ivoire", code:"CI", dial:"+225", group:"africa"},
+    {name:"?rythr?e", code:"ER", dial:"+291", group:"africa"},
+    {name:"Eswatini", code:"SZ", dial:"+268", group:"africa"},
+    {name:"?thiopie", code:"ET", dial:"+251", group:"africa"},
+    {name:"Gabon", code:"GA", dial:"+241", group:"africa"},
+    {name:"Gambie", code:"GM", dial:"+220", group:"africa"},
+    {name:"Ghana", code:"GH", dial:"+233", group:"africa"},
+    {name:"Guin?e", code:"GN", dial:"+224", group:"africa"},
+    {name:"Guin?e-Bissau", code:"GW", dial:"+245", group:"africa"},
+    {name:"Guin?e ?quatoriale", code:"GQ", dial:"+240", group:"africa"},
+    {name:"Kenya", code:"KE", dial:"+254", group:"africa"},
+    {name:"Lesotho", code:"LS", dial:"+266", group:"africa"},
+    {name:"Liberia", code:"LR", dial:"+231", group:"africa"},
+    {name:"Madagascar", code:"MG", dial:"+261", group:"africa"},
+    {name:"Malawi", code:"MW", dial:"+265", group:"africa"},
+    {name:"Mali", code:"ML", dial:"+223", group:"africa"},
+    {name:"Maurice", code:"MU", dial:"+230", group:"africa"},
+    {name:"Mozambique", code:"MZ", dial:"+258", group:"africa"},
+    {name:"Namibie", code:"NA", dial:"+264", group:"africa"},
+    {name:"Niger", code:"NE", dial:"+227", group:"africa"},
+    {name:"Nigeria", code:"NG", dial:"+234", group:"africa"},
+    {name:"Ouganda", code:"UG", dial:"+256", group:"africa"},
+    {name:"Rwanda", code:"RW", dial:"+250", group:"africa"},
+    {name:"Sao Tom?-et-Principe", code:"ST", dial:"+239", group:"africa"},
+    {name:"S?n?gal", code:"SN", dial:"+221", group:"africa"},
+    {name:"Seychelles", code:"SC", dial:"+248", group:"africa"},
+    {name:"Sierra Leone", code:"SL", dial:"+232", group:"africa"},
+    {name:"Soudan du Sud", code:"SS", dial:"+211", group:"africa"},
+    {name:"Tanzanie", code:"TZ", dial:"+255", group:"africa"},
+    {name:"Togo", code:"TG", dial:"+228", group:"africa"},
+    {name:"Zambie", code:"ZM", dial:"+260", group:"africa"},
+    {name:"Zimbabwe", code:"ZW", dial:"+263", group:"africa"}
+  ];
+
+  function enhanceForm(form){
+    const paysInput = form.querySelector('input[name="pays"]');
+    const telInput = form.querySelector('input[name="telephone"]');
+    if (!paysInput || paysInput.dataset.enhanced) return;
+    paysInput.dataset.enhanced = '1';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'full';
+    wrap.style.display = 'grid';
+    wrap.style.gridTemplateColumns = 'repeat(auto-fit,minmax(220px,1fr))';
+    wrap.style.gap = '12px';
+
+    const countryLabel = document.createElement('label');
+    countryLabel.innerHTML = '<span>Pays</span>';
+    const countrySel = document.createElement('select'); countrySel.name='pays_select';
+    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.code; o.textContent=c.name; o.dataset.dial=c.dial; o.dataset.name=c.name; if(c.code==='DZ') o.selected=true; countrySel.appendChild(o); });
+    countryLabel.appendChild(countrySel);
+
+    const wilayaLabel = document.createElement('label');
+    wilayaLabel.innerHTML = '<span>Wilaya (Alg?rie)</span>';
+    const wilayaSel = document.createElement('select'); wilayaSel.name='wilaya_select';
+    const empty = document.createElement('option'); empty.value=''; empty.textContent='S?lectionnez une wilaya'; wilayaSel.appendChild(empty);
+    WILAYAS.forEach(w=>{ const o=document.createElement('option'); o.value=w; o.textContent=w; wilayaSel.appendChild(o); });
+    wilayaLabel.appendChild(wilayaSel);
+
+    const dialLabel = document.createElement('label');
+    dialLabel.innerHTML = '<span>Indicatif</span>';
+    const dialSel = document.createElement('select'); dialSel.name='indicatif';
+    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.dial; o.textContent=c.name + ' ('+c.dial+')'; if(c.code==='DZ') o.selected=true; dialSel.appendChild(o); });
+    dialLabel.appendChild(dialSel);
+
+    // hide original pays input but keep it for submission
+    paysInput.type = 'hidden';
+    paysInput.value = 'Alg?rie';
+    const paysLabel = paysInput.closest('label');
+    if (paysLabel) { paysLabel.style.display='none'; paysLabel.after(wrap); } else { paysInput.after(wrap); }
+    wrap.append(countryLabel, wilayaLabel, dialLabel);
+
+    function sync(){
+      const code = countrySel.value;
+      const c = COUNTRIES.find(x=>x.code===code) || COUNTRIES[0];
+      wilayaLabel.style.display = code==='DZ' ? '' : 'none';
+      dialSel.value = c.dial;
+      if (code==='DZ') {
+        paysInput.value = wilayaSel.value ? ('Alg?rie - ' + wilayaSel.value) : 'Alg?rie';
+      } else {
+        paysInput.value = c.name;
+      }
+      // prefix phone if empty
+      if (telInput && !telInput.value.trim()) telInput.value = c.dial + ' ';
+    }
+    countrySel.addEventListener('change', sync);
+    wilayaSel.addEventListener('change', sync);
+    dialSel.addEventListener('change', ()=>{
+      if (telInput) {
+        const v = telInput.value.trim();
+        const m = v.match(/^\+\d+\s*/);
+        telInput.value = dialSel.value + ' ' + (m ? v.slice(m[0].length) : v.replace(/^\+?\d*\s*/,''));
+        telInput.focus();
+      }
+    });
+    if (telInput && !telInput.value.trim()) telInput.value = '+213 ';
+    sync();
+  }
+
+  document.querySelectorAll('form[data-send]').forEach(enhanceForm);
 })();
