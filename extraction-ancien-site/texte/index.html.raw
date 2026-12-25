@@ -1,0 +1,1060 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head><meta charset="utf-8">
+    <meta name="google-site-verification" content="qcocTBLbbotsuai2S4YGWconOcfBA_jrnn8pxYgMbsE" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="pâtes et couscous algerien"/>
+    <meta name="description" content="Hba-serina Algerie, the factory of pasta and couscous, couscous serina"/>
+    <meta name="author" content="Kamel Khalem"/>
+    <meta name="msvalidate.01" content="E161DC8575962A383A40166D0576AB59" />
+    <title>Serina-hba</title>
+<!--Loader-->  
+
+<!-- boostrap css file   -->
+<!--FontAwsome-->
+<link rel="stylesheet" href="./css/all.min.css">
+<!--animation css-->
+<link rel="stylesheet" href="./css/animate.css">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<!--  custom css file    -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+<link rel="stylesheet" href="./css/my.css">
+<link rel="stylesheet" href="css/services.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body >
+<!--===================================HeaderAreaStart=================================================-->
+
+<!-- Add loader-wrapper just below the body tag -->
+
+
+<!-------The navBar-------->    
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container">
+              <a class="navbar-brand" href="#"><img src="./asset/logo/logo-colored.png" alt="serina" width="13px" style="padding: 14px;"></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0" >
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="#home">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#produits">Produits</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="emballages.html">Emballages</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#recettes">Recettes</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#services">Services</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#team">Team</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+
+<!--===================================HeaderAreaEnds =================================================-->
+<!--textanimation--> 
+
+<!----txtAnimationEnd-->
+<a name="scroll-to-top"></a>
+
+<header id="home">
+    <div class="overlay"></div>
+    <video playsinline="playsinline" autoplay="autoplay" muted="muted" >
+      <source src="asset/video/Scene_03_1.mp4" type="video/mp4">
+    </video>
+    <div class="container h-100">
+      <div class="d-flex h-100 text-center align-items-center">
+        <div class="w-100 text-white">
+          
+          <h1 class="display-3 animated slideInRight delay-4s" style="color: rgb(255, 255, 255); font-weight: 400; text-shadow: 1px 1px 2px rgba(150, 150, 150, 1);">WELCOME TO <span style="color: red; font-weight: 800">SERINA</span></h1>
+          <h1 class="display-3 animated slideInLeft delay-4s" style="color: rgb(253, 253, 253); text-shadow: 1px 1px 2px rgba(150, 150, 150, 1);">مرحبا بكم في <span style="color: red; font-weight: 800">سيرينا</span></h1>
+          <p class="lead mb-0 animated slideInLeft delay-4s" style="color: black; letter-spacing: .3rem;">THE PASTA FOOD FACTORY</p>
+        </div>
+      </div>
+    </div>
+  </header>
+<!--AboutSectionStart-->
+
+<!---textdefilant-->
+  <div class="marquee-rtl">
+    <div><b style="color: #b10021;">Serina</b>  and it's staff wish you a happy new year.... <b style="color: #b10021;" >Serina</b> et son staff vous souhaite une bonne anneé 2021... <b style="color: #b10021;"> سيرينا </b>وموظفوها يتمنون لكم سنة جديدة سعيدة</div>
+  </div>
+<!---textdefilantend-->   
+<!--titleAbout-->
+<h5 class="mt-0" data-aos="zoom-in"  style="padding-top: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800; text-align: center;">About Hba- <span style="color: #b10021; font-weight: 800;">Serina</span></h5>
+<div class="container" id="about">
+  <div class="row">
+    <div class="col-sm-6" data-aos="fade-right">
+      <div class="card" style="height: 714px;" data-aos="fade-right">
+        <div class="card-body">
+          <img class="w-100" src="asset/img/pasta.jpg" alt="image">
+      <h4 style="text-transform: uppercase;text-align: center; color: #b10021;">Serina pasta quality</h4>
+      <p style="text-align: center; color: rgb(255, 208, 0); font-size: 18px;">hba-serina.com</p>
+      <button class="btn btn-danger mx-auto d-block" style="margin-top: 20px;" > <a href="fichiers/catalogue serina.pdf" style="color: aliceblue; text-decoration: none;">Download Our Brochure</a></button>
+
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6">
+      <div class="card" data-aos="fade-left">
+        <div class="card-body">
+          <h5 class="card-title"></h5>
+          <p class="card-text"><p class="animated" data-aos="fade-left" style="text-align: start;padding-left: 10px;padding-right: 15px; width: 100%;">Serina is a trademark of Serina-Hba, Société Agro -alimentaire Algerian,
+            company specializing in the processing of cereals and food products, pasta and couscous.
+            and sunflower vegetable oils.
+            Located in Oran, in the Oran region.
+            Serina is a company, which focuses on Africa, with its contribution to this growing industry and so important in our continent, which is Africa.
+           Serina already exports to several African countries including Niger and Burkina, etc.
+            In the near future, we hope to project more towards other countries.
+           Our job is to produce, and we do it with love and passion, quality and our major concern
+      
+       .</p>
+           <br>
+          
+          <p class="animated" data-aos="fade-left" style="text-align: start;padding-left: 10px;padding-right: 15px; width: 100%;">Serina est une marque commerciale de Serina-Hba, Société Agro-alimentaire Algerienne,
+            entreprise spécialisée dans la transformation des céréales et productions alimentaires, des pâtes et couscous.
+            et des huiles vegetale tournesole.
+            Située à Oran, dans la région oranaise.
+            Serina est une entreprise, qui focus sur l'Afrique, avec sa contribution à cette industrie grandissante et si importante dans notre continent, qui est l'Afrique.
+           Serina exporte déjà vers plusieurs pays d'afrique dont le Niger et le Burkina, etc.
+            Dans un proche avenir, nous espérant, se projeter d'avantage vers d'autres pays.
+           Notre métier, c'est produire, et nous le fesant avec amour et passion, la qualité et notre souci majeur. </p></p>
+           <br><br><br>
+    
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<h5 class="mt-0" data-aos="zoom-in"  style="padding-top: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800; text-align: center;">Histoire du <span style="color: #b10021; font-weight: 800;">Couscous</span></h5>
+<div class="container">
+  <div class="row">
+    <div class="col-sm-6" data-aos="fade-right">
+      <div class="card">
+        <div class="card-body">
+          <h3 style="text-align: center;">Histoire</h3>
+          <p class="animated" style="text-align: start;padding-left: 10px;padding-right: 15px; width: 100%;">
+    
+            L’origine du couscous est souvent attribuée, par les historiens, au peuple berbère
+            groupe ethnique autochtone d’Afrique du Nord. D’ailleurs, le plus vieux couscoussier au monde,
+            datant du XIe siècle, a été découvert en Kabylie région d’Algérie peuplée de Berbères où l’on cultivait déjà le blé.
+            Et le mot couscous vient du mot berbère k’seksu ou encore seksu. Par la suite, 
+            ce plat s’est étendu dans le monde entier en commençant par le bassin méditerranéen 
+            .Espagne, Italie, Grèce, Turquie, Syrie, Maroc, Algérie.
+            Le couscous est un élément essentiel de l’identité culturelle maghrébine. D’ailleurs, 
+            il a été déclaré officiellement Patrimoine maghrébin commun. Et plus récemment, 
+            un projet vise à le classer au rang des patrimoines communs de l’humanité par 
+            l'organisation des Nations Unies.
+            Le plat de couscous fait partie des plats de tous les jours, 
+            mais se déguste aussi lors des occasions spéciales (mariage, 
+            cérémonies religieuses, naissance, offrandes, circoncision, décès,
+            Surtout lors de l’Aïd el-Kebir qui signifie la fête du sacrifice ou 
+            grande fête. Mais attention, ne le confondez pas avec l’Aïd el-Fitr qui signifie petite fête et qui marque la fin du ramadan.
+            Il revêt également une symbolique très forte, 
+            car c’est un plat de partage et de solidarité. Ainsi, 
+            on se réunit volontiers autour d’un bon couscous pour renforcer les amitiés,
+            les alliances ou pour témoigner de l’hospitalité et de la générosité.
+           
+           
+       </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6" data-aos="fade-left">
+      <div class="card" style="height: 650px;">
+        <div class="card-body">
+          <h5 class="card-title"></h5>
+          <img class="w-100" src="asset/img/couscous-11.jpg" alt="image">
+      <h4 style="text-transform: uppercase;text-align: center; color: #b10021;">Serina pasta quality</h4>
+      <p style="text-align: center; color: rgb(255, 208, 0); font-size: 18px;">hba-serina.com</p>
+    
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--produitsStart-->
+<div class="title-products" id="produits"><h5 class="mt-0 animated" data-aos="zoom-in" style="padding-bottom: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800;text-align: center;"> Produits <span style="color: #b10021; font-weight: 800;">Serina</span></h5>
+<p style="text-align: center;" data-aos="zoom-in">Pasta and couscous serina are produced 100% with durum wheat semolina, without the addition of soft wheat flour. High quality product.</p></div>
+<div class="container" id="produits">
+    <div class="row">
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Couscous fin 1kg"
+               data-image="produits/couscous fin1kg.png"
+               data-target="#image-gallery"
+               data-title="content">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/couscous fin1kg.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Couscous Fin 1kg</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Couscous fin 500g"
+               data-image="produits/couscous-fin-500.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/couscous-fin-500.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Couscous Fin 500g</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Couscous Moyen 1kg"
+               data-image="produits/couscous1kg.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/couscous1kg.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Couscous Moyen 1kg</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Couscous Moyen 500g"
+               data-image="produits/couscous-moyen-500.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/couscous-moyen-500.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Couscous Moyen 500g</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Couscous Gros 1kg"
+               data-image="produits/couscous-gros-1kg.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/couscous-gros-1kg.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Couscous Gros</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title=" Penne 500g"
+               data-image="produits/penne-500.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/penne-500.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Penne 500g</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Penne 400g"
+               data-image="produits/penne-400.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/penne-400.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Penne 400g</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Macaroni ressort-500g"
+               data-image="produits/ressort-500.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/ressort-500.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Macaroni Ressort 500g</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Macaroni Ressort-400g"
+               data-image="produits/ressort-400.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/ressort-400.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Mcaroni Ressort 400g</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Vermicelle-500g"
+               data-image="produits/vermicelle-500.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/vermicelle-500.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Vermicelle 500g</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+            <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Vermicelle-400G"
+               data-image="produits/vermicelle-400.png"
+               data-target="#image-gallery">
+                <img class="img-thumbnail"
+                     src="produits/lowResolution/vermicelle-400.jpg"
+                     alt="Another alt text">
+            </a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Vermicelle 400g</h1>
+        </div>
+        <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+          <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Tube 500g"
+             data-image="produits/tube-500.png"
+             data-target="#image-gallery">
+              <img class="img-thumbnail"
+                   src="produits/lowResolution/tube-500.jpg"
+                   alt="Another alt text">
+          </a>
+          <h1 class="text-title" style="text-align: center; font-size: 18px;">tube 500g</h1>
+      </div>
+      <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+        <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Tube-400g"
+           data-image="produits/tube-500.jpg"
+           data-target="#image-gallery">
+            <img class="img-thumbnail"
+                 src="produits/lowResolution/tube-500.jpg"
+                 alt="Another alt text">
+        </a>
+        <h1 class="text-title" style="text-align: center; font-size: 18px;">coude4-500g</h1>
+    </div>
+    <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+      <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Plomb-500g"
+         data-image="produits/coude4-500.png"
+         data-target="#image-gallery">
+          <img class="img-thumbnail"
+               src="produits/lowResolution/coude4-500.jpg"
+               alt="Another alt text">
+      </a>
+      <h1 class="text-title" style="text-align: center; font-size: 18px;">Coude4 500g</h1>
+    </div>
+    <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+      <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Plomb-500g"
+         data-image="produits/spaghitti-black500.png"
+         data-target="#image-gallery">
+          <img class="img-thumbnail"
+               src="produits/lowResolution/spaghitti-black500.jpg"
+               alt="Another alt text">
+      </a>
+      <h1 class="text-title" style="text-align: center; font-size: 18px;">Spaghitti 1.7 500g</h1>
+    </div>
+    <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+      <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Langue D'oiseau"
+         data-image="produits/oiseau.png"
+         data-target="#image-gallery">
+          <img class="img-thumbnail"
+               src="produits/lowResolution/oiseau.jpg"
+               alt="Another alt text">
+      </a>
+      <h1 class="text-title" style="text-align: center; font-size: 18px;">Langue d'oiseau</h1>
+  </div>
+  <div class="col-lg-3 col-md-4 col-xs-12 thumb">
+    <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Plomb-500g"
+       data-image="produits/plomb.png"
+       data-target="#image-gallery">
+        <img class="img-thumbnail"
+             src="produits/lowResolution/plomb.jpg"
+             alt="Another alt text">
+    </a>
+    <h1 class="text-title" style="text-align: center; font-size: 18px;">Plomb</h1>
+</div> 
+<div class="col-lg-3 col-md-4 col-xs-12 thumb">
+  <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Sucre-1kg"
+     data-image="produits/sucre.png"
+     data-target="#image-gallery">
+      <img class="img-thumbnail"
+           src="produits/lowResolution/sucre.jpg"
+           alt="Another alt text">
+  </a>
+  <h1 class="text-title" style="text-align: center; font-size: 18px;">Sucre</h1>
+</div>
+<div class="col-lg-3 col-md-4 col-xs-12 thumb">
+  <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Spaghitti 250g"
+     data-image="produits/spaghiti-250.png"
+     data-target="#image-gallery">
+      <img class="img-thumbnail"
+           src="produits/lowResolution/spaghiti-250.jpg"
+           alt="Another alt text">
+  </a>
+  <h1 class="text-title" style="text-align: center; font-size: 18px;">Spaghitti 1.2 250g</h1>
+</div>
+<div class="col-lg-3 col-md-4 col-xs-12 thumb">
+  <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Spaghitti-500g"
+     data-image="produits/spaghiti-500.png"
+     data-target="#image-gallery">
+      <img class="img-thumbnail"
+           src="produits/lowResolution/spaghiti-500.jpg"
+           alt="Another alt text">
+  </a>
+  <h1 class="text-title" style="text-align: center; font-size: 18px;">Spaghitti 1.2 500g</h1>
+</div>
+<div class="col-lg-3 col-md-4 col-xs-12 thumb">
+  <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Plomb-500g"
+     data-image="produits/spaghitti-black500.png"
+     data-target="#image-gallery">
+      <img class="img-thumbnail"
+           src="produits/lowResolution/spaghitti-black500.jpg"
+           alt="Another alt text">
+  </a>
+  <h1 class="text-title" style="text-align: center; font-size: 18px;">Spaghitti 1.7 500g</h1>
+</div>
+<div class="col-lg-3 col-md-4 col-xs-12 thumb">
+  <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Spaghitti-black-250g"
+     data-image="produits/spaghitti-black250.png"
+     data-target="#image-gallery">
+      <img class="img-thumbnail"
+           src="produits/lowResolution/spaghitti-black250.jpg"
+           alt="Another alt text">
+  </a>
+  <h1 class="text-title" style="text-align: center; font-size: 18px;">Spaghitti 1.7 250g</h1>
+</div>
+    </div>
+    <div class="modal fade" id="image-gallery" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="image-gallery-title"></h4>
+                    <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">×</span><span class="sr-only">Close</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <img id="image-gallery-image" class="img-responsive col-md-12" src="">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger float-left" id="show-previous-image"><i class="fa fa-arrow-left"></i>
+                    </button>
+                    <button type="button" id="show-next-image" class="btn btn-danger float-right"><i class="fa fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="title-products" data-aos="zoom-in"><h5 class="mt-0" style="padding-bottom: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800;text-align: center;"><span style="color: #b10021; font-weight: 800;">Serina</span> Turnesol</h5>
+    <p style="text-align: center;" >Serina huile de tournesol produite à partir de graines de tournesol
+        de grande qualité en provenance des champs ensoleillés d'Ukraine
+        elle peut etre utilisée pour tout type de cuisine, chaude ou froide.
+        Riche en acides gras Omega 6 qui contribuent au maintien de cholestérol 
+        dans le sang.</p></div>
+    <div class="container-fluid" id="produits">
+        <div class="row">
+            <div class="row">
+                <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+                    <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Serina Huile tournesol 1 litre"
+                       data-image="produits/oil1litre.jpg"
+                       data-target="#image-gallery"
+                       data-title="content">
+                        <img class="img-thumbnail"
+                             src="produits/oil1litre.jpg"
+                             alt="Another alt text">
+                    </a>
+                    <h1 class="text-title" style="text-align: center; font-size: 18px;">Huile Tournesol 1 litre</h1>
+                </div>
+                <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+                    <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Serina Huile tournesol 3 litre"
+                       data-image="produits/oil3litres.jpg"
+                       data-target="#image-gallery">
+                        <img class="img-thumbnail"
+                             src="produits/oil3litres.jpg"
+                             alt="Another alt text">
+                    </a>
+                    <h1 class="text-title" style="text-align: center; font-size: 18px;">Huile Tournesol 3 litres</h1>
+                </div>
+                <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+                    <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Serina Huile tournesol 5 litre"
+                       data-image="produits/oil5litres.jpg"
+                       data-target="#image-gallery">
+                        <img class="img-thumbnail"
+                             src="produits/oil5litres.jpg"
+                             alt="Another alt text">
+                    </a>
+                    <h1 class="text-title" style="text-align: center; font-size: 18px;">Huile Tournesol 5 litres </h1>
+                </div>
+                <div class="col-lg-3 col-md-4 col-xs-6 thumb">
+                    <a class="thumbnail" href="#" data-image-id="" data-toggle="modal" data-title="Serina Huile tournesol 10 litre"
+                       data-image="produits/oil10litres.jpg"
+                       data-target="#image-gallery">
+                        <img class="img-thumbnail"
+                             src="produits/oil10litres.jpg"
+                             alt="Another alt text">
+                    </a>
+                    <h1 class="text-title" style="text-align: center; font-size: 18px;">Huile Tournesol 10 litres</h1>
+                </div>
+                </div>
+                <div class="modal fade" id="image-gallery" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                      <div class="modal-dialog modal-lg">
+                          <div class="modal-content">
+                              <div class="modal-header">
+                                  <h4 class="modal-title" id="image-gallery-title"></h4>
+                                  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">×</span><span class="sr-only">Close</span>
+                                  </button>
+                              </div>
+                              <div class="modal-body">
+                                  <img id="image-gallery-image" class="img-responsive col-md-12" src="">
+                              </div>
+                              <div class="modal-footer">
+                                  <button type="button" class="btn btn-danger float-left" id="show-previous-image"><i class="fa fa-arrow-left"></i>
+                                  </button>
+                                  <button type="button" id="show-next-image" class="btn btn-danger float-right"><i class="fa fa-arrow-right"></i>
+                                  </button>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
+            </div>
+          </div>
+        </div>
+<!--SecondGalleryEnd-->        
+<!--recettessTART-->
+<div class="title-products" id="recettes" data-aos="zoom-in"><h5 class="mt-0" style="padding-bottom: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800;text-align: center;"><span style="color: #b10021; font-weight: 800;">Serina</span> Recettes</h5>
+  <p style="text-align: center;"></p></div>
+<!-- Grid row -->
+<div class="container">
+<div class="row">
+
+  <!-- Grid column -->
+  <div class="col-lg-4 col-md-12 mb-4">
+
+    <!--Modal: Name-->
+    <div class="modal fade" id="modal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg" role="document">
+
+        <!--Content-->
+        <div class="modal-content">
+
+          <!--Body-->
+          <div class="modal-body mb-0 p-0">
+
+            <div class="embed-responsive embed-responsive-16by9 z-depth-1-half">
+              <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/3Lff5Qjz4YI"
+                allowfullscreen></iframe>
+            </div>
+            <h3 style="text-align: center;">Serina Recettes</h3>
+
+          </div>
+
+          <!--Footer-->
+          <div class="modal-footer justify-content-end">
+            <span class="mr-4"></span>
+            
+
+            <button type="button" class="btn btn-outline-danger btn-rounded btn-md ml-4 " data-dismiss="modal" >Close</button>
+
+          </div>
+
+        </div>
+        <!--/.Content-->
+
+      </div>
+    </div>
+    <!--Modal: Name-->
+
+    <a><img class="img-fluid z-depth-1" src="asset/img/pasta2.jpg" alt="video"
+        data-toggle="modal" data-target="#modal1"></a>
+        <h1 class="text-title" style="text-align: center; font-size: 18px;">Spaghitti with cheese</h1>
+
+  </div>
+  <!-- Grid column -->
+
+  <!-- Grid column -->
+  <div class="col-lg-4 col-md-6 mb-4">
+
+    <!--Modal: Name-->
+    <div class="modal fade" id="modal6" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg" role="document">
+
+        <!--Content-->
+        <div class="modal-content">
+
+          <!--Body-->
+          <div class="modal-body mb-0 p-0">
+
+            <div class="embed-responsive embed-responsive-16by9 z-depth-1-half">
+              <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/049t9gXixMg"
+                allowfullscreen></iframe>
+            </div>
+            <h3 style="text-align: center;">Serina Recettes</h3>
+          </div>
+
+          <!--Footer-->
+          <div class="modal-footer justify-content-end">
+            <span class="mr-4"></span>
+            
+
+            <button type="button" class="btn btn-outline-danger btn-rounded btn-md ml-4" data-dismiss="modal">Close</button>
+
+          </div>
+
+        </div>
+        <!--/.Content-->
+
+      </div>
+    </div>
+    <!--Modal: Name-->
+
+    <a><img class="img-fluid z-depth-1" src="asset/img/pasta3.jpg" alt="video"
+        data-toggle="modal" data-target="#modal6"></a>
+        <h1 class="text-title" style="text-align: center; font-size: 18px;">Penne with cheese</h1>
+
+  </div>
+  <!-- Grid column -->
+
+  <!-- Grid column -->
+  <div class="col-lg-4 col-md-6 mb-4">
+      
+    <!--Modal: Name-->
+    <div class="modal fade" id="modal4" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+      <div class="modal-dialog modal-lg" role="document">
+         
+        <!--Content-->
+        <div class="modal-content">
+          
+          <!--Body-->
+          <div class="modal-body mb-0 p-0">
+
+            <div class="embed-responsive embed-responsive-16by9 z-depth-1-half">
+              <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/tLnoCXXPItA"
+                allowfullscreen></iframe>
+            </div>
+            <h3 style="text-align: center;">Serina Recettes</h3>
+          </div>
+          
+          <!--Footer-->
+          <div class="modal-footer justify-content-end">
+            <span class="mr-4"></span>
+            
+
+            <button type="button" class="btn btn-outline-danger btn-rounded btn-md ml-4" data-dismiss="modal">Close</button>
+
+          </div>
+
+        </div>
+        <!--/.Content-->
+
+      </div>
+    </div>
+    <!--Modal: Name-->
+
+    <a><img class="img-fluid z-depth-1" src="asset/img/pasta4.jpg" alt="video"
+        data-toggle="modal" data-target="#modal4"></a>
+        <h1 class="text-title" style="text-align: center; font-size: 18px;">Spaghitti aux crevettes</h1>
+  </div>
+  <!-- Grid column -->
+
+</div>
+</div>
+<!--secondGallery--->
+<!-- Grid row -->
+<div class="container">
+  <div class="row">
+  
+      <!-- Grid column -->
+      <div class="col-lg-4 col-md-12 mb-4">
+    
+        <!--Modal: Name-->
+        <div class="modal fade" id="modal8" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg" role="document">
+    
+            <!--Content-->
+            <div class="modal-content">
+    
+              <!--Body-->
+              <div class="modal-body mb-0 p-0">
+    
+                <div class="embed-responsive embed-responsive-16by9 z-depth-1-half">
+                  <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/7t7ZBJhcNq0"
+                    allowfullscreen></iframe>
+                </div>
+                <h3 style="text-align: center;">Serina Recettes</h3>
+    
+              </div>
+    
+              <!--Footer-->
+              <div class="modal-footer justify-content-end">
+                <span class="mr-4"></span>
+                
+    
+                <button type="button" class="btn btn-outline-danger btn-rounded btn-md ml-4 " data-dismiss="modal" >Close</button>
+    
+              </div>
+    
+            </div>
+            <!--/.Content-->
+    
+          </div>
+        </div>
+        <!--Modal: Name-->
+    
+        <a><img class="img-fluid z-depth-1" src="asset/img/couscous-1 .jpg" alt="video"
+            data-toggle="modal" data-target="#modal8"></a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Couscous viande de veau</h1>
+    
+      </div>
+      <!-- Grid column -->
+    
+      <!-- Grid column -->
+      <div class="col-lg-4 col-md-6 mb-4">
+    
+        <!--Modal: Name-->
+        <div class="modal fade" id="modal5" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg" role="document">
+    
+            <!--Content-->
+            <div class="modal-content">
+    
+              <!--Body-->
+              <div class="modal-body mb-0 p-0">
+    
+                <div class="embed-responsive embed-responsive-16by9 z-depth-1-half">
+                  <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/1PfNvMh9pT4" 
+                    allowfullscreen></iframe>
+                </div>
+                <h3 style="text-align: center;">Serina Recettes</h3>
+              </div>
+    
+              <!--Footer-->
+              <div class="modal-footer justify-content-end">
+                <span class="mr-4"></span>
+                
+    
+                <button type="button" class="btn btn-outline-danger btn-rounded btn-md ml-4" data-dismiss="modal">Close</button>
+    
+              </div>
+    
+            </div>
+            <!--/.Content-->
+    
+          </div>
+        </div>
+        <!--Modal: Name-->
+    
+        <a><img class="img-fluid z-depth-1" src="asset/img/couscous-2.jpg" alt="video"
+            data-toggle="modal" data-target="#modal5"></a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Couscous viande mouton</h1>
+    
+      </div>
+      <!-- Grid column -->
+  
+      <!-- Grid column -->
+      <div class="col-lg-4 col-md-6 mb-4">
+          
+        <!--Modal: Name-->
+        <div class="modal fade" id="modal7" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-lg" role="document">
+             
+            <!--Content-->
+            <div class="modal-content">
+              
+              <!--Body-->
+              <div class="modal-body mb-0 p-0">
+    
+                <div class="embed-responsive embed-responsive-16by9 z-depth-1-half">
+                  <iframe class="embed-responsive-item" src="https://www.youtube.com/embed/abG8-Je8IT8"
+                    allowfullscreen></iframe>
+                </div>
+                <h3 style="text-align: center;">Serina Recettes</h3>
+              </div>
+              
+              <!--Footer-->
+              <div class="modal-footer justify-content-end">
+                <span class="mr-4"></span>
+                
+    
+                <button type="button" class="btn btn-outline-danger btn-rounded btn-md ml-4" data-dismiss="modal">Close</button>
+    
+              </div>
+    
+            </div>
+            <!--/.Content-->
+    
+          </div>
+        </div>
+        <!--Modal: Name-->
+    
+        <a><img class="img-fluid z-depth-1" src="asset/img/couscous-3.jpg" alt="video"
+            data-toggle="modal" data-target="#modal7"></a>
+            <h1 class="text-title" style="text-align: center; font-size: 18px;">Couscous végétare</h1>
+      </div>
+      <!-- Grid column -->
+    
+    </div>
+  </div>
+<!---recettes ends-->
+<!--Services-->
+<div class="title-products" id="services" data-aos="zoom-in"><h5 class="mt-0" style="padding-bottom: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800;text-align: center;"><span style="color: #b10021; font-weight: 800;">Serina</span> Services</h5>
+  <p style="text-align: center;"></p></div>
+<div class="demo">
+  <div class="container">
+      <div class="row">
+          <div class="col-md-3 col-sm-6" data-aos="fade-right">
+              <div class="serviceBox">
+                  <i class="service-icon fa fa-hand-holding-usd"></i>
+                  <h3 class="title">Investisment</h3>
+                  <p class="description">
+                      Serina has invested in several African countries, it's goal is to offer a quality product, accessible to all Africans.
+                  </p>
+              </div>
+          </div>
+          <div class="col-md-3 col-sm-6" data-aos="fade-right">
+              <div class="serviceBox">
+                  <i class="service-icon fa fa-handshake"></i>
+                  <h3 class="title">Partnaire</h3>
+                  <p class="description">
+                    you want to become our partner, do not hesitate to contact us, we will be at your disposal, 24 hours a day, thank you.
+                  </p>
+              </div>
+          </div>
+          <div class="col-md-3 col-sm-6" data-aos="fade-left">
+            <div class="serviceBox">
+                <i class="service-icon fa fa-globe"></i>
+                <h3 class="title">Ideas</h3>
+                <p class="description">
+                  You have ideas, which can help us to become more established in Africa, so please contact us via our email.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6" data-aos="fade-left">
+          <div class="serviceBox">
+              <i class="service-icon fa fa-hand-holding"></i>
+              <h3 class="title">Goals</h3>
+              <p class="description">
+                Serina hopes to help our African brothers so that our products are accessible to all Africans, that's our goal, we are working on it.
+              </p>
+          </div>
+      </div>
+      </div>
+  </div>
+</div>
+<br>
+<br>
+<br>
+<!---servicesend-->
+<!---teamstart-->
+<div class="title-products" id="team" data-aos="zoom-in"><h5 class="mt-0" style="padding-bottom: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800;text-align: center;"><span style="color: #b10021; font-weight: 800;">Serina</span> Team</h5>
+  <p style="text-align: center;">Meet our amizing team, ready to help you!</p></div>
+<div class='container mx-auto mt-5 col-md-10 mt-100'>
+
+<div class="container">
+    <div class="row text-center">
+
+<!-- Team item -->
+        <div class="col-xl-3 col-sm-6 mb-5" data-aos="fade-right">
+            <div class="bg-white rounded shadow-sm py-5 px-4"><img src="asset/img/dg.jpg" alt="" width="100" class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm">
+                <h5 class="mb-0">Koceila Merar</h5><span class="small text text-muted">Genaral Director</span>
+                <div class="mail"><img src="asset/logo/mail1.png" alt="" width="25px">dg@hba-serina.com</div>
+                <div class="mail"><img src="asset/logo/phon1.png" alt="" width="25px">+213560068647</div>
+                <ul class="social mb-0 list-inline mt-3">
+                   
+                </ul>
+            </div>
+        </div>
+<!-- Team item -->
+        <div class="col-xl-3 col-sm-6 mb-5" data-aos="fade-right">
+            <div class="bg-white rounded shadow-sm py-5 px-4"><img src="asset/img/externe.jpg" alt="" width="100" class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm">
+                <h5 class="mb-0">Derrouiche Youcef</h5><span class="small text text-muted">External Relations</span>
+                <div class="mail"><img src="asset/logo/mail1.png" alt="" width="25px">serina.hba@yahoo.fr</div>
+                <div class="mail"><img src="asset/logo/phon1.png" alt="" width="25px">+213771996056</div>
+                <ul class="social mb-0 list-inline mt-3">    
+                </ul>
+            </div>
+        </div>
+<!-- Team item -->
+        <div class="col-xl-3 col-sm-6 mb-5" data-aos="fade-left">
+            <div class="bg-white rounded shadow-sm py-5 px-4"><img src="asset/img/secretariat.jpg" alt="" width="100" class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm">
+                <h5 class="mb-0">Bougueteb Assia</h5><span class="small text text-muted">Secrétariat</span>
+                <div class="mail"><img src="asset/logo/mail1.png" alt="" width="25px" style="font-size: 12px;">sect@hba-serina.com</div>
+                <div class="mail"><img src="asset/logo/phon1.png" alt="" width="25px">+213560056737</div>
+                <ul class="social mb-0 list-inline mt-3">
+                   
+                </ul>
+            </div>
+        </div>
+<!-- Team item -->
+        <div class="col-xl-3 col-sm-6 mb-5" data-aos="fade-left">
+            <div class="bg-white rounded shadow-sm py-5 px-4"><img src="asset/img/ressource.jpg" alt="" width="100" class="img-fluid rounded-circle mb-3 img-thumbnail shadow-sm">
+                <h5 class="mb-0">Hocine Mekdad</h5><span class="small text text-muted" >Human Ressources</span>
+                <div class="mail"><img src="asset/logo/mail1.png" alt="" width="25px">hba-serina@yahoo.fr</div>
+                <div class="mail"><img src="asset/logo/phon1.png" alt="" width="25px">+213774180998</div>
+                <ul class="social mb-0 list-inline mt-3">  
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+<!---teamEnds-->
+<br>
+<br>
+<div class="title-products"  data-aos="zoom-in"><h5 class="mt-0" style="padding-bottom: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800;text-align: center;"><span style="color: #b10021; font-weight: 800;">Serina</span> contact</h5>
+<p style="text-align: center;"></p></div>
+
+
+			<div class="container" id="contact">
+				<div class="row">
+					<div class="col-sm-6" data-aos="fade-right">
+						<div class="card">
+              <div class="card-body">
+              <div class="page-title">Contact Us</div>
+              
+							<form id="contact-form" method="post" action="contact.php" role="form">
+
+                <div class="messages"></div>
+            
+                <div class="controls">
+            
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="form_name">Firstname *</label>
+                                <input id="form_name" type="text" name="name" class="form-control" placeholder="Please enter your firstname *" required="required" data-error="Firstname is required.">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="form_lastname">Lastname *</label>
+                                <input id="form_lastname" type="text" name="surname" class="form-control" placeholder="Please enter your lastname *" required="required" data-error="Lastname is required.">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="form_email">Email *</label>
+                                <input id="form_email" type="email" name="email" class="form-control" placeholder="Please enter your email *" required="required" data-error="Valid email is required.">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="form_need">Please specify your need *</label>
+                                <select id="form_need" name="need" class="form-control" required="required" data-error="Please specify your need.">
+                                    <option value=""></option>
+                                    <option value="Request quotation">Directeur</option>
+                                    <option value="Request order status">External Relations</option>
+                                    <option value="Request copy of an invoice">Human Ressources</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="form_message">Message *</label>
+                                <textarea id="form_message" name="message" class="form-control" placeholder="Message*" rows="4" required="required" data-error="Please, leave us a message."></textarea>
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <input type="submit" class="btn btn-success btn-send" value="Send message">
+                        </div>
+                    </div>
+                    <div class="row" >
+                        <div class="col-md-12"  >
+                          
+                          <video style="width: 100%; padding-top: 10px;" autoplay loop controls>
+
+                            <source src="video/Cuisine-1-1.mp4"
+                                    type="video/webm">
+                        
+              
+                        
+                            Sorry, your browser doesn't support embedded videos.
+                        </video>
+                          
+                        </div>
+                    </div>
+                </div>
+            </form>
+            </div>
+				   </div> 
+          </div>
+          <div class="col-sm-6" data-aos="fade-left">
+						<div class="card">
+              <div class="card-body">
+							<div class="page-title">Our Localistion</div>
+							<div class="contact-form">
+								<iframe class="map-center" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.897353428526!2d-0.6641056847412339!3d35.679529380194744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7e893c17ef0b83%3A0xe4dd15b2a3501d4f!2sRoom%20Care%20Hai%20El%20Badr!5e0!3m2!1sen!2sdz!4v1605546405312!5m2!1sen!2sdz"  
+              ></iframe>
+              <h4 style="color: #b10021;">Siege Social</h4>
+              <i style="font-size: 12px; padding-top: 10px;">Rue Boushaba Abdellah hai el badr No 96,lot No 4 Oran Algerie</i>
+              <h4 style="color: #b10021; text-align: start;">Siege de Production</h4>
+              <i style="font-size: 12px;">Rue Boushaba Abdellah hai el badr No 96,lot No 4 Oran Algerie</i> <br>
+              <i style="font-size: 12px;" ><img src="./asset/logo/mail1.png" alt="" style="width: 21px;" > dg@hba-serina.com </i><br>
+              <i style="font-size: 12px;" ><img src="./asset/logo/phon1.png" alt="" style="width: 20px;" >+213560068647</i><br>
+              <i style="font-size: 12px;"><img src="./asset/logo/phon1.png" alt="" style="width: 20px;" >+213552758103</i><br>
+              <i style="font-size: 12px;"><img src="./asset/logo/home-phone.png" alt="" style="width: 20px;" >+21341250026</i><br>
+              <i style="font-size: 12px;"><img src="./asset/logo/fax1.png" alt="" style="width: 20px;" >+21341250026</i><br><br>
+            </div> 
+            </div>
+				   </div> 
+          </div>  
+        </div>  
+      </div>     
+<!--icones-->
+<div class="title-social" style="text-align: center;color: rgb(255, 208, 0); position: -webkit-sticky;
+position: fixe; top: 0;"><h1 style="font-size: 25px;">Follow us in social media</h1></div>
+<div class="social">
+  <ul>
+    <li><a href="https://www.facebook.com/Hba-serina-101403241898171"><img src="asset/logo/facebook.png" alt=""></a></li>
+  </ul>
+  <ul>
+    <li><a href="https://twitter.com/HbaSerina"><img src="asset/logo/twitter1.png" alt=""></a></li>
+  </ul>
+  <ul>
+    <li><a href="https://www.instagram.com/"><img src="asset/logo/instagram1.png" alt=""></a></li>
+  </ul>
+  <ul>
+    <li><a href="http://www.facebook.com"><img src="asset/logo/google+.png" alt=""></a></li>
+</ul>
+</div>
+<a href="#scroll-to-top"><img src="asset/logo/arrow.png" alt="" style="width: 50px;"></a>
+<!--iconesEnd-->
+<!--CopyrightFooter-->
+<footer class="page-footer text-center expand-lg bg-light">
+    <div class="footer-copyright py-3">
+      © 2021 Copyright:
+      <a href="https://hba-serina.com/" target="_blank" style="color:#b10021;"> Hba-serina.com </a>
+    </div>
+</footer>
+<!--footerEnd-->
+<!-- Jquery js file--> 
+
+
+
+<script src="./js/jquery.3.4.1.js"></script>
+<!--wow-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+<script src="./js/WOW.js"></script>  
+<!--boostrap js file-->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+<script src="./js/my.js"></script> 
+<script src="js/bootstrap.min.js"></script>
+<script src="js/gallery.js"></script> 
+<script src="js/contact.js"></script>
+<script>
+  AOS.init();
+</script>
+<script src="js/wow.min.js"></script>
+              <script>
+              new WOW().init();
+              </script>
+   <script>//loader
+    window.addEventListener('load',function(){
+      document.querySelector('body').classList.add("loaded")  
+    });
+    </script>
+   <font face=Arial size=1 color=grey>files  / system </font>           
+</body>
+</html>

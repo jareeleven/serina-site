@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="google-site-verification" content="qcocTBLbbotsuai2S4YGWconOcfBA_jrnn8pxYgMbsE" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="pâtes et couscous algerien"/>
+    <meta name="description" content="Hba-serina Algerie, the factory of pasta and couscous"/>
+    <meta name="author" content="Kamel Khalem"/>
+    <meta name="msvalidate.01" content="E161DC8575962A383A40166D0576AB59" />
+    <title>Serina-hba</title>
+<!--Emballage-->  
+<link rel="stylesheet" href="css/emballage.css">
+<!-- boostrap css file   -->
+<!--FontAwsome-->
+<link rel="stylesheet" href="./css/all.min.css">
+<!--animation css-->
+<link rel="stylesheet" href="./css/animate.css">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<!--  custom css file    -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+<link rel="stylesheet" href="./css/my.css">
+<link rel="stylesheet" href="css/services.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+</head>
+
+</head>
+<body >
+<!--===================================HeaderAreaStart=================================================-->
+
+<!-- Add loader-wrapper just below the body tag -->
+
+
+<!-------The navBar-------->    
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container">
+              <a class="navbar-brand" href="#"><img src="./asset/logo/logo-colored.png" alt="serina" width="13px" style="padding: 14px;"></a>
+              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0" >
+                  <li class="nav-item">
+                    <a class="nav-link "  href="index.php#home">Home</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.php#about">About</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.php#produits">Produits</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="emballages.html">Emballages</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.php#recettes">Recettes</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.php#services">Services</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.php#team">Team</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link" href="index.php#contact">Contact</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </nav>
+
+<!--===================================HeaderAreaEnds =================================================-->
+<!--textanimation--> 
+
+<!----txtAnimationEnd-->
+<a name="scroll-to-top"></a>
+
+<header id="home">
+    <div class="overlay"></div>
+    <video playsinline="playsinline" autoplay="autoplay" muted="muted" >
+      <source src="asset/video/Scene_03_1.mp4" type="video/mp4">
+    </video>
+    <div class="container h-100">
+      <div class="d-flex h-100 text-center align-items-center">
+        <div class="w-100 text-white">
+          
+          <h1 class="display-3 animated slideInRight delay-4s" style="color: rgb(255, 255, 255); font-weight: 400; text-shadow: 1px 1px 2px rgba(150, 150, 150, 1);">WELCOME TO <span style="color: red; font-weight: 800">SERINA</span></h1>
+          <h1 class="display-3 animated slideInLeft delay-4s" style="color: rgb(253, 253, 253); text-shadow: 1px 1px 2px rgba(150, 150, 150, 1);">مرحبا بكم في <span style="color: red; font-weight: 800">سيرينا</span></h1>
+          <p class="lead mb-0 animated slideInLeft delay-4s" style="color: black; letter-spacing: .3rem;">THE PASTA FOOD FACTORY</p>
+        </div>
+      </div>
+    </div>
+  </header>
+<!--AboutSectionStart-->
+<!---textdefilant-->
+<div class="marquee-rtl">
+  <div><b style="color: #b10021;">Serina</b>  and it's staff wish you a happy new year.... <b style="color: #b10021;" >Serina</b> et son staff vous souhaite une bonne anneé 2021... <b style="color: #b10021;"> سيرينا </b>وموظفوها يتمنون لكم سنة جديدة سعيدة</div>
+</div>
+<!---textdefilantend--> 
+<div class="title-products"  data-aos="zoom-in"><h5 class="mt-0" style="padding-bottom: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800;text-align: center;"><span style="color: #b10021; font-weight: 800;">Serina</span> caisses details</h5>
+<main class="container">
+
+  <!-- Left Column / Headphones Image -->
+  <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="caisse/1.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/2.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/3.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/4.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/5.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/6.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/7.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/8.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/9.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/10.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/11.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/12.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/13.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/14.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/15.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/16.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/17.png" class="d-block w-100" alt="hba-serina">
+      </div>
+      <div class="carousel-item">
+        <img src="caisse/18.png" class="d-block w-100" alt="hba-serina">
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </a>
+  </div>
+
+
+  <!-- Right Column -->
+ 
+
+    <!-- Product Description -->
+    
+
+    <!-- Product Configuration -->
+   
+  </div>
+</main>
+
+
+  
+<!--titleAbout-->
+
+    <!--Modal: Name-->
+   
+        <h2 style="color: #b10021;text-align: center;">Emballages Informations</h2>
+        <div class="container">
+        <p>Les matières premières utilisées sont certifiées d'origine comme aptes à être en contact avec
+          les denrées alimentaires, à condition que l'utilisateur final remplisse, les conditions d'utilisation mentionnées ci-dessous.
+          Ce matériau convient pour être en contact avec des produits alimentaires selon le
+          fait référence à la valeur d'épaisseur moyenne basée sur un échantillonnage aléatoire, référé au support
+          valeur pondérale basée sur un échantillonnage aléatoire, en référence aux conditions de laboratoire,
+          pour plus d informations, télécharger notre brochure detail</p>
+        </div>
+     
+<br>
+<div class="title-products"  data-aos="zoom-in"><h5 class="mt-0" style="padding-bottom: 25px; font-size: 40px; color: rgb(255, 208, 0);font-weight: 800;text-align: center;"><span style="color: #b10021; font-weight: 800;">Serina</span> contact</h5>
+<p style="text-align: center;"></p></div>
+
+
+			<div class="container" id="contact">
+				<div class="row">
+					<div class="col-sm-6" data-aos="fade-right">
+						<div class="card">
+              <div class="card-body">
+              <div class="page-title">Contact Us</div>
+              
+							<form id="contact-form" method="post" action="contact.php" role="form">
+
+                <div class="messages"></div>
+            
+                <div class="controls">
+            
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="form_name">Firstname *</label>
+                                <input id="form_name" type="text" name="name" class="form-control" placeholder="Please enter your firstname *" required="required" data-error="Firstname is required.">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="form_lastname">Lastname *</label>
+                                <input id="form_lastname" type="text" name="surname" class="form-control" placeholder="Please enter your lastname *" required="required" data-error="Lastname is required.">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="form_email">Email *</label>
+                                <input id="form_email" type="email" name="email" class="form-control" placeholder="Please enter your email *" required="required" data-error="Valid email is required.">
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="form_need">Please specify your need *</label>
+                                <select id="form_need" name="need" class="form-control" required="required" data-error="Please specify your need.">
+                                    <option value=""></option>
+                                    <option value="Request quotation">Directeur</option>
+                                    <option value="Request order status">External Relations</option>
+                                    <option value="Request copy of an invoice">Human Ressources</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label for="form_message">Message *</label>
+                                <textarea id="form_message" name="message" class="form-control" placeholder="Message*" rows="4" required="required" data-error="Please, leave us a message."></textarea>
+                                <div class="help-block with-errors"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <input type="submit" class="btn btn-success btn-send" value="Send message">
+                        </div>
+                    </div>
+                    <div class="row" >
+                        <div class="col-md-12"  >
+                          
+                          <video style="width: 100%; padding-top: 10px;" autoplay loop controls>
+
+                            <source src="video/Cuisine-1-1.mp4"
+                                    type="video/webm">
+                        
+              
+                        
+                            Sorry, your browser doesn't support embedded videos.
+                        </video>
+                          
+                        </div>
+                    </div>
+                </div>
+            </form>
+            </div>
+				   </div> 
+          </div>
+          <div class="col-sm-6" data-aos="fade-left">
+						<div class="card">
+              <div class="card-body">
+							<div class="page-title">Our Localistion</div>
+							<div class="contact-form">
+								<iframe class="map-center" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.897353428526!2d-0.6641056847412339!3d35.679529380194744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd7e893c17ef0b83%3A0xe4dd15b2a3501d4f!2sRoom%20Care%20Hai%20El%20Badr!5e0!3m2!1sen!2sdz!4v1605546405312!5m2!1sen!2sdz"  
+              ></iframe>
+              <h4 style="color: #b10021;">Siege Social</h4>
+              <i style="font-size: 12px; padding-top: 10px;">Rue Boushaba Abdellah hai el badr No 96,lot No 4 Oran Algerie</i>
+              <h4 style="color: #b10021; text-align: start;">Siege de Production</h4>
+              <i style="font-size: 12px;">Rue Boushaba Abdellah hai el badr No 96,lot No 4 Oran Algerie</i> <br>
+              <i style="font-size: 12px;" ><img src="./asset/logo/mail1.png" alt="" style="width: 21px;" > dg@hba-serina.com </i><br>
+              <i style="font-size: 12px;" ><img src="./asset/logo/phon1.png" alt="" style="width: 20px;" >+213560068647</i><br>
+              <i style="font-size: 12px;"><img src="./asset/logo/phon1.png" alt="" style="width: 20px;" >+213552758103</i><br>
+              <i style="font-size: 12px;"><img src="./asset/logo/home-phone.png" alt="" style="width: 20px;" >+21341250026</i><br>
+              <i style="font-size: 12px;"><img src="./asset/logo/fax1.png" alt="" style="width: 20px;" >+21341250026</i><br><br>
+            </div> 
+            </div>
+				   </div> 
+          </div>  
+        </div>  
+      </div>     
+<!--icones-->
+<div class="title-social" style="text-align: center;color: rgb(255, 208, 0); position: -webkit-sticky;
+position: fixe; top: 0;"><h1 style="font-size: 25px;">Follow us in social media</h1></div>
+<div class="social">
+  <ul>
+    <li><a href="https://www.facebook.com/Hba-serina-101403241898171"><img src="asset/logo/facebook.png" alt=""></a></li>
+  </ul>
+  <ul>
+    <li><a href="https://twitter.com/HbaSerina"><img src="asset/logo/twitter1.png" alt=""></a></li>
+  </ul>
+  <ul>
+    <li><a href="https://www.instagram.com/"><img src="asset/logo/instagram1.png" alt=""></a></li>
+  </ul>
+  <ul>
+    <li><a href="http://www.facebook.com"><img src="asset/logo/google+.png" alt=""></a></li>
+</ul>
+</div>
+<a href="#scroll-to-top"><img src="asset/logo/arrow.png" alt="" style="width: 50px;"></a>
+<!--iconesEnd-->
+<!--CopyrightFooter-->
+<footer class="page-footer text-center expand-lg bg-light">
+    <div class="footer-copyright py-3">
+      © 2021 Copyright:
+      <a href="https://hba-serina.com/" target="_blank" style="color:#b10021;"> Hba-serina.com </a>
+    </div>
+</footer>
+<!--footerEnd-->
+<!-- Jquery js file--> 
+
+
+
+<script src="./js/jquery.3.4.1.js"></script>
+<!--wow-->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
+<script src="./js/WOW.js"></script>  
+<!--boostrap js file-->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+<script src="./js/my.js"></script> 
+<script src="js/bootstrap.min.js"></script>
+<script src="js/emballage.js"></script>
+<script src="js/gallery.js"></script> 
+<script src="js/contact.js"></script>
+<script>
+  AOS.init();
+</script>
+<script src="js/wow.min.js"></script>
+              <script>
+              new WOW().init();
+              </script>
+   <script>//loader
+    window.addEventListener('load',function(){
+      document.querySelector('body').classList.add("loaded")  
+    });
+    </script>
+              
+</body>
+</html>

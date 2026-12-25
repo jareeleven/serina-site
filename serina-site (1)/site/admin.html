@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Administration | Serina</title><link rel="stylesheet" href="assets/style.css">
+<style>main{width:min(900px,92%);margin:30px auto}h1{font-size:2rem;margin-bottom:20px}h2{font-size:1.4rem;margin:36px 0 12px}li{list-style:none;background:#fff;padding:14px 18px;border-radius:14px;margin-bottom:8px;box-shadow:0 4px 18px #0001;white-space:pre-wrap}li button{margin-inline-start:8px;cursor:pointer}</style><meta property="og:image" content="https://www.hba-serina.com/assets/logo-serina.png"><meta property="og:locale" content="fr_DZ"><meta name="twitter:card" content="summary_large_image">
+</head>
+<body><main><h1>Administration Serina</h1><p id="msg" role="status"></p>
+<form id="login" hidden><label>E-mail<input name="email" type="email" required></label><label>Mot de passe<input name="password" type="password" required></label><div class="full"><button class="btn">Se connecter</button></div></form>
+<div id="panel" hidden><button id="out" class="btn line">Se déconnecter</button>
+<h2>Ajouter ou modifier un produit</h2>
+<form id="prod"><label>Identifiant (ex. penne-500g)<input name="id" required pattern="[a-z0-9\-]+"></label><label>Gamme<select name="cat"><option value="pates">Pâtes</option><option value="couscous">Couscous</option><option value="huiles">Huiles</option><option value="sucre">Sucre</option></select></label>
+<label>Nom (français)<input name="name_fr" required></label><label>Nom (arabe)<input name="name_ar" dir="rtl"></label><label>Nom (anglais)<input name="name_en"></label><label>Conditionnement<input name="format"></label>
+<label class="full">Photo (adresse https://… ou assets/produits/…)<input name="image"></label><label class="full"><span><input type="checkbox" name="hidden" style="width:auto"> Masquer du catalogue</span></label><div class="full"><button class="btn">Enregistrer</button></div></form>
+<h2>Produits modifiés ou ajoutés</h2><ul id="list"></ul><h2>Demandes reçues</h2><ul id="req"></ul></div></main>
+<script src="assets/firebase-config.js"></script>
+<script type="module">
+const $ = id => document.getElementById(id), say = t => $('msg').textContent = t;
+if (!window.FIREBASE_CONFIG) say("Firebase n'est pas encore configuré : remplissez assets/firebase-config.js (voir LISEZ-MOI).");
+else {
+  const v = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const [A, U, F] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(v + 'firebase-' + n + '.js')));
+  const app = A.initializeApp(window.FIREBASE_CONFIG), auth = U.getAuth(app), db = F.getFirestore(app);
+  const row = (ul, text, actions) => { const li = document.createElement('li'); li.textContent = text; actions.forEach(([l, fn]) => { const b = document.createElement('button'); b.textContent = l; b.onclick = fn; li.append(b); }); ul.append(li); };
+  async function load() {
+    $('list').replaceChildren(); $('req').replaceChildren();
+    (await F.getDocs(F.collection(db, 'produits'))).forEach(d => { const p = d.data(); row($('list'), `${p.name_fr} ${p.format || ''} (${d.id})${p.hidden ? ' · masqué' : ''}`, [
+      ['Modifier', () => { const f = $('prod'); f.elements.id.value = d.id; for (const k of ['cat','name_fr','name_ar','name_en','format','image']) f.elements[k].value = p[k] || ''; f.elements.hidden.checked = !!p.hidden; f.scrollIntoView(); }],
+      ['Supprimer', async () => { if (confirm('Supprimer cette fiche ?')) { await F.deleteDoc(d.ref); load(); } }]]); });
+    (await F.getDocs(F.query(F.collection(db, 'demandes'), F.orderBy('date', 'desc'), F.limit(100)))).forEach(d => { const x = d.data(); row($('req'), `${x.date?.toDate().toLocaleString('fr-DZ') || ''} · ${x.type}\n${x.nom} · ${x.societe || ''} · ${x.pays || ''}\n${x.telephone} · ${x.email || ''}\n${x.produits || ''}\n${x.message}`, [['Supprimer', async () => { if (confirm('Supprimer cette demande ?')) { await F.deleteDoc(d.ref); load(); } }]]); });
+  }
+  U.onAuthStateChanged(auth, u => { $('login').hidden = !!u; $('panel').hidden = !u; say(''); if (u) load().catch(() => say("Accès refusé : ce compte n'est pas administrateur.")); });
+  $('login').onsubmit = e => { e.preventDefault(); U.signInWithEmailAndPassword(auth, e.target.elements.email.value, e.target.elements.password.value).catch(() => say('Identifiants incorrects.')); };
+  $('out').onclick = () => U.signOut(auth);
+  $('prod').onsubmit = async e => { e.preventDefault(); const f = e.target, o = Object.fromEntries(new FormData(f)), id = o.id; delete o.id; o.hidden = f.elements.hidden.checked;
+    try { await F.setDoc(F.doc(db, 'produits', id), o); f.reset(); say('Enregistré.'); load(); } catch { say('Enregistrement refusé.'); } };
+}
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</body></html>

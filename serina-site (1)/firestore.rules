@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Créez à la main un document admins/{UID} pour chaque administrateur.
+    function admin() { return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    match /produits/{id} { allow read: if true; allow write: if admin(); }
+    match /demandes/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type','nom','societe','telephone','email','pays','message','produits','lang','date'])
+        && request.resource.data.nom is string && request.resource.data.nom.size() <= 120
+        && request.resource.data.message is string && request.resource.data.message.size() <= 3000
+        && request.resource.data.telephone is string && request.resource.data.telephone.size() <= 40
+        && request.resource.data.date == request.time;
+      allow read, delete: if admin();
+    }
+  }
+}
