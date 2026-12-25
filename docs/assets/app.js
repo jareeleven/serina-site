@@ -179,8 +179,8 @@ themeBtn.type = 'button';
 themeBtn.setAttribute('aria-label','Changer le th?me');
 const applyThemeIcon = () => {
   const t = document.documentElement.dataset.theme;
-  themeBtn.textContent = t === 'dark' ? '??' : t === 'light' ? '??' : '?';
-  themeBtn.title = t === 'dark' ? 'Mode clair' : t === 'light' ? 'Mode sombre' : 'Th?me auto';
+  themeBtn.textContent = t === 'dark' ? '\u2600' : t === 'light' ? '\u263E' : '\u25D0';
+  themeBtn.title = t === 'dark' ? 'Mode clair' : t === 'light' ? 'Mode sombre' : 'Th\u00e8me auto';
 };
 const savedTheme = store(localStorage, 'theme');
 if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
@@ -202,7 +202,7 @@ wa.href = 'https://wa.me/213560068647';
 wa.target = '_blank';
 wa.rel = 'noopener';
 wa.setAttribute('aria-label','WhatsApp');
-wa.textContent = '?';
+wa.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.94 11.94 0 0 0 12.02 0C5.39 0 .02 5.37.02 12c0 2.12.55 4.19 1.6 6.02L0 24l6.15-1.6A11.95 11.95 0 0 0 12.02 24C18.64 24 24 18.63 24 12c0-3.2-1.25-6.21-3.48-8.52zM12.02 21.8c-1.86 0-3.68-.5-5.27-1.45l-.38-.22-3.65.95.97-3.56-.25-.37A9.77 9.77 0 0 1 2.22 12c0-5.4 4.4-9.8 9.8-9.8 2.62 0 5.08 1.02 6.93 2.87A9.73 9.73 0 0 1 21.82 12c0 5.4-4.4 9.8-9.8 9.8zm5.38-7.34c-.29-.15-1.73-.85-2-.95-.27-.1-.46-.15-.66.15-.2.29-.76.95-.93 1.14-.17.2-.34.22-.63.07-.29-.15-1.23-.45-2.35-1.45-.87-.77-1.45-1.73-1.62-2.02-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.58-.48-.5-.66-.51h-.56c-.2 0-.52.07-.79.37-.27.29-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.73-.71 1.97-1.39.24-.68.24-1.26.17-1.39-.07-.12-.27-.2-.56-.35z"/></svg>';
 wa.title = 'WhatsApp';
 document.body.appendChild(wa);
 
