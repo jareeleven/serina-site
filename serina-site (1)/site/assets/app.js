@@ -232,3 +232,25 @@ installBtn.addEventListener('click', async () => {
 });
 window.addEventListener('appinstalled', () => { installBtn.hidden = true; deferredPrompt = null; });
 
+
+/* Restructure header: row1 = logo + install, row2 = nav + langs + theme + burger */
+(function(){
+  const bar = document.querySelector('.bar');
+  if(!bar || bar.querySelector('.top-row')) return;
+  const logo = bar.querySelector('.logo');
+  const nav = bar.querySelector('nav');
+  const langs = bar.querySelector('.langs');
+  const burger = bar.querySelector('.burger');
+  const install = bar.querySelector('.install-app');
+  const theme = bar.querySelector('.theme-toggle');
+  const top = document.createElement('div'); top.className='top-row';
+  const bottom = document.createElement('div'); bottom.className='bottom-row';
+  if(logo) top.appendChild(logo);
+  if(install) top.appendChild(install);
+  if(nav) bottom.appendChild(nav);
+  if(langs) bottom.appendChild(langs);
+  if(theme) bottom.appendChild(theme);
+  if(burger) bottom.appendChild(burger);
+  bar.insertBefore(top, bar.firstChild);
+  bar.appendChild(bottom);
+})();

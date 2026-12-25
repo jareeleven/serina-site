@@ -222,3 +222,27 @@ html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="da
 
 .install-app{order:3 !important;}
 .theme-toggle,.langs,.burger{order:2 !important;}
+
+/* header rows fix */
+.bar{flex-wrap:wrap !important;align-items:center !important;gap:10px 14px !important}
+.top-row{display:flex;align-items:center;justify-content:space-between;width:100%;order:1;gap:12px}
+.bottom-row{display:flex;align-items:center;justify-content:center;width:100%;order:2;gap:12px 18px;flex-wrap:wrap;padding-top:10px;border-top:1px solid rgba(15,59,42,.10)}
+.bottom-row nav{position:static !important;display:flex !important;opacity:1 !important;visibility:visible !important;transform:none !important;width:auto !important;order:0 !important;padding:0 !important;margin:0 !important;border:0 !important;box-shadow:none !important;background:transparent !important;flex-direction:row !important;gap:18px !important}
+.bottom-row .langs{order:0 !important}
+.bottom-row .theme-toggle{order:0 !important}
+.bottom-row .burger{order:0 !important}
+.top-row .install-app{order:0 !important;margin-inline-start:auto}
+.top-row .logo{order:0 !important;margin-inline-end:0 !important}
+@media(max-width:1500px){
+  .bottom-row nav{position:fixed !important;inset:110px 4% auto !important;flex-direction:column !important;background:#fff !important;padding:22px !important;border-radius:22px !important;box-shadow:0 30px 60px rgba(8,37,26,.2) !important;opacity:0 !important;visibility:hidden !important;transform:translateY(-12px) !important;transition:.3s cubic-bezier(.2,.8,.2,1) !important;font-size:1.05rem !important;width:auto !important}
+  .bottom-row nav.open{opacity:1 !important;visibility:visible !important;transform:none !important}
+  .bottom-row{justify-content:flex-end}
+}
+@media(max-width:600px){
+  .top-row .logo img{height:50px}
+  .top-row .install-app{padding:9px 12px !important;font-size:.76rem !important}
+}
+
+.hero{padding-top:185px !important}
+.page-head{padding-top:210px !important}
+@media(max-width:600px){.hero{padding-top:170px !important}.page-head{padding-top:190px !important}}
