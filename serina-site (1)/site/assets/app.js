@@ -453,15 +453,25 @@ addEventListener('scroll', () => { topBtn.classList.toggle('show', scrollY > 500
       const code = countrySel.value;
       const c = COUNTRIES.find(x=>x.code===code) || COUNTRIES[0];
       wilayaLabel.style.display = code==='DZ' ? '' : 'none';
-      dialSel.value = c.dial;
-      // ensure dialSel shows matching code
-      for (const o of dialSel.options) { if (o.dataset.code===code) { dialSel.value = o.value; break; } }
+      // set dial select by matching country code
+      let found = false;
+      for (let i=0;i<dialSel.options.length;i++){
+        const o = dialSel.options[i];
+        if (o.dataset.code === code) { dialSel.selectedIndex = i; found = true; break; }
+      }
+      if (!found) dialSel.value = c.dial;
       if (code==='DZ') {
         paysInput.value = wilayaSel.value ? ('Algerie - ' + wilayaSel.value) : 'Algerie';
       } else {
         paysInput.value = c.name;
       }
-      if (telInput && !telInput.value.trim()) telInput.value = c.dial + ' ';
+      if (telInput) {
+        const v = telInput.value.trim();
+        const m = v.match(/^\+\d+\s*/);
+        const rest = m ? v.slice(m[0].length) : v.replace(/^\+?\d*\s*/,'');
+        // only auto-replace prefix when user hasn't typed a real number
+        if (!rest) telInput.value = c.dial + ' ';
+      }
     }
     countrySel.addEventListener('change', sync);
     wilayaSel.addEventListener('change', sync);
