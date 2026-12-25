@@ -312,84 +312,83 @@ document.body.appendChild(topBtn);
 addEventListener('scroll', () => { topBtn.classList.toggle('show', scrollY > 500); }, {passive:true});
 
 
+
 /* ===== Form: wilayas + countries + phone indicatives ===== */
 (function(){
   const WILAYAS = [
-"01 - Adrar","02 - Chlef","03 - Laghouat","04 - Oum El Bouaghi","05 - Batna","06 - B?ja?a","07 - Biskra","08 - B?char","09 - Blida","10 - Bouira",
-"11 - Tamanrasset","12 - T?bessa","13 - Tlemcen","14 - Tiaret","15 - Tizi Ouzou","16 - Alger","17 - Djelfa","18 - Jijel","19 - S?tif","20 - Sa?da",
-"21 - Skikda","22 - Sidi Bel Abb?s","23 - Annaba","24 - Guelma","25 - Constantine","26 - M?d?a","27 - Mostaganem","28 - M'Sila","29 - Mascara","30 - Ouargla",
-"31 - Oran","32 - El Bayadh","33 - Illizi","34 - Bordj Bou Arreridj","35 - Boumerd?s","36 - El Tarf","37 - Tindouf","38 - Tissemsilt","39 - El Oued","40 - Khenchela",
-"41 - Souk Ahras","42 - Tipaza","43 - Mila","44 - A?n Defla","45 - Na?ma","46 - A?n T?mouchent","47 - Gharda?a","48 - Relizane",
-"49 - Timimoun","50 - Bordj Badji Mokhtar","51 - Ouled Djellal","52 - B?ni Abb?s","53 - In Salah","54 - In Guezzam","55 - Touggourt","56 - Djanet","57 - El M'Ghair","58 - El Meniaa",
-"59 - Aflou","60 - Barika","61 - Ksar Chellala","62 - Messaad","63 - A?n Oussera","64 - Bou Sa?da","65 - El Abiodh Sidi Cheikh","66 - El Kantara","67 - Bir El Ater","68 - Ksar El Boukhari","69 - El Aricha"
+"01 - Adrar","02 - Chlef","03 - Laghouat","04 - Oum El Bouaghi","05 - Batna","06 - Bejaia","07 - Biskra","08 - Bechar","09 - Blida","10 - Bouira",
+"11 - Tamanrasset","12 - Tebessa","13 - Tlemcen","14 - Tiaret","15 - Tizi Ouzou","16 - Alger","17 - Djelfa","18 - Jijel","19 - Setif","20 - Saida",
+"21 - Skikda","22 - Sidi Bel Abbes","23 - Annaba","24 - Guelma","25 - Constantine","26 - Medea","27 - Mostaganem","28 - M'Sila","29 - Mascara","30 - Ouargla",
+"31 - Oran","32 - El Bayadh","33 - Illizi","34 - Bordj Bou Arreridj","35 - Boumerdes","36 - El Tarf","37 - Tindouf","38 - Tissemsilt","39 - El Oued","40 - Khenchela",
+"41 - Souk Ahras","42 - Tipaza","43 - Mila","44 - Ain Defla","45 - Naama","46 - Ain Temouchent","47 - Ghardaia","48 - Relizane",
+"49 - Timimoun","50 - Bordj Badji Mokhtar","51 - Ouled Djellal","52 - Beni Abbes","53 - In Salah","54 - In Guezzam","55 - Touggourt","56 - Djanet","57 - El M'Ghair","58 - El Meniaa",
+"59 - Aflou","60 - Barika","61 - Ksar Chellala","62 - Messaad","63 - Ain Oussera","64 - Bou Saada","65 - El Abiodh Sidi Cheikh","66 - El Kantara","67 - Bir El Ater","68 - Ksar El Boukhari","69 - El Aricha"
   ];
   const COUNTRIES = [
-    {name:"Alg?rie", code:"DZ", dial:"+213", group:"dz"},
-    // Arab countries (except UAE, Morocco)
-    {name:"Tunisie", code:"TN", dial:"+216", group:"arab"},
-    {name:"Libye", code:"LY", dial:"+218", group:"arab"},
-    {name:"?gypte", code:"EG", dial:"+20", group:"arab"},
-    {name:"Mauritanie", code:"MR", dial:"+222", group:"arab"},
-    {name:"Soudan", code:"SD", dial:"+249", group:"arab"},
-    {name:"Somalie", code:"SO", dial:"+252", group:"arab"},
-    {name:"Djibouti", code:"DJ", dial:"+253", group:"arab"},
-    {name:"Comores", code:"KM", dial:"+269", group:"arab"},
-    {name:"Palestine", code:"PS", dial:"+970", group:"arab"},
-    {name:"Liban", code:"LB", dial:"+961", group:"arab"},
-    {name:"Jordanie", code:"JO", dial:"+962", group:"arab"},
-    {name:"Syrie", code:"SY", dial:"+963", group:"arab"},
-    {name:"Irak", code:"IQ", dial:"+964", group:"arab"},
-    {name:"Kowe?t", code:"KW", dial:"+965", group:"arab"},
-    {name:"Arabie saoudite", code:"SA", dial:"+966", group:"arab"},
-    {name:"Y?men", code:"YE", dial:"+967", group:"arab"},
-    {name:"Oman", code:"OM", dial:"+968", group:"arab"},
-    {name:"Qatar", code:"QA", dial:"+974", group:"arab"},
-    {name:"Bahre?n", code:"BH", dial:"+973", group:"arab"},
-    // Africa
-    {name:"Afrique du Sud", code:"ZA", dial:"+27", group:"africa"},
-    {name:"Angola", code:"AO", dial:"+244", group:"africa"},
-    {name:"B?nin", code:"BJ", dial:"+229", group:"africa"},
-    {name:"Botswana", code:"BW", dial:"+267", group:"africa"},
-    {name:"Burkina Faso", code:"BF", dial:"+226", group:"africa"},
-    {name:"Burundi", code:"BI", dial:"+257", group:"africa"},
-    {name:"Cabo Verde", code:"CV", dial:"+238", group:"africa"},
-    {name:"Cameroun", code:"CM", dial:"+237", group:"africa"},
-    {name:"Centrafrique", code:"CF", dial:"+236", group:"africa"},
-    {name:"Tchad", code:"TD", dial:"+235", group:"africa"},
-    {name:"Congo", code:"CG", dial:"+242", group:"africa"},
-    {name:"RDC (Congo)", code:"CD", dial:"+243", group:"africa"},
-    {name:"C?te d'Ivoire", code:"CI", dial:"+225", group:"africa"},
-    {name:"?rythr?e", code:"ER", dial:"+291", group:"africa"},
-    {name:"Eswatini", code:"SZ", dial:"+268", group:"africa"},
-    {name:"?thiopie", code:"ET", dial:"+251", group:"africa"},
-    {name:"Gabon", code:"GA", dial:"+241", group:"africa"},
-    {name:"Gambie", code:"GM", dial:"+220", group:"africa"},
-    {name:"Ghana", code:"GH", dial:"+233", group:"africa"},
-    {name:"Guin?e", code:"GN", dial:"+224", group:"africa"},
-    {name:"Guin?e-Bissau", code:"GW", dial:"+245", group:"africa"},
-    {name:"Guin?e ?quatoriale", code:"GQ", dial:"+240", group:"africa"},
-    {name:"Kenya", code:"KE", dial:"+254", group:"africa"},
-    {name:"Lesotho", code:"LS", dial:"+266", group:"africa"},
-    {name:"Liberia", code:"LR", dial:"+231", group:"africa"},
-    {name:"Madagascar", code:"MG", dial:"+261", group:"africa"},
-    {name:"Malawi", code:"MW", dial:"+265", group:"africa"},
-    {name:"Mali", code:"ML", dial:"+223", group:"africa"},
-    {name:"Maurice", code:"MU", dial:"+230", group:"africa"},
-    {name:"Mozambique", code:"MZ", dial:"+258", group:"africa"},
-    {name:"Namibie", code:"NA", dial:"+264", group:"africa"},
-    {name:"Niger", code:"NE", dial:"+227", group:"africa"},
-    {name:"Nigeria", code:"NG", dial:"+234", group:"africa"},
-    {name:"Ouganda", code:"UG", dial:"+256", group:"africa"},
-    {name:"Rwanda", code:"RW", dial:"+250", group:"africa"},
-    {name:"Sao Tom?-et-Principe", code:"ST", dial:"+239", group:"africa"},
-    {name:"S?n?gal", code:"SN", dial:"+221", group:"africa"},
-    {name:"Seychelles", code:"SC", dial:"+248", group:"africa"},
-    {name:"Sierra Leone", code:"SL", dial:"+232", group:"africa"},
-    {name:"Soudan du Sud", code:"SS", dial:"+211", group:"africa"},
-    {name:"Tanzanie", code:"TZ", dial:"+255", group:"africa"},
-    {name:"Togo", code:"TG", dial:"+228", group:"africa"},
-    {name:"Zambie", code:"ZM", dial:"+260", group:"africa"},
-    {name:"Zimbabwe", code:"ZW", dial:"+263", group:"africa"}
+    {name:"Algerie", code:"DZ", iso3:"DZA", dial:"+213", group:"dz"},
+    {name:"Tunisie", code:"TN", iso3:"TUN", dial:"+216", group:"arab"},
+    {name:"Libye", code:"LY", iso3:"LBY", dial:"+218", group:"arab"},
+    {name:"Egypte", code:"EG", iso3:"EGY", dial:"+20", group:"arab"},
+    {name:"Mauritanie", code:"MR", iso3:"MRT", dial:"+222", group:"arab"},
+    {name:"Soudan", code:"SD", iso3:"SDN", dial:"+249", group:"arab"},
+    {name:"Somalie", code:"SO", iso3:"SOM", dial:"+252", group:"arab"},
+    {name:"Djibouti", code:"DJ", iso3:"DJI", dial:"+253", group:"arab"},
+    {name:"Comores", code:"KM", iso3:"COM", dial:"+269", group:"arab"},
+    {name:"Palestine", code:"PS", iso3:"PSE", dial:"+970", group:"arab"},
+    {name:"Liban", code:"LB", iso3:"LBN", dial:"+961", group:"arab"},
+    {name:"Jordanie", code:"JO", iso3:"JOR", dial:"+962", group:"arab"},
+    {name:"Syrie", code:"SY", iso3:"SYR", dial:"+963", group:"arab"},
+    {name:"Irak", code:"IQ", iso3:"IRQ", dial:"+964", group:"arab"},
+    {name:"Koweit", code:"KW", iso3:"KWT", dial:"+965", group:"arab"},
+    {name:"Arabie saoudite", code:"SA", iso3:"SAU", dial:"+966", group:"arab"},
+    {name:"Yemen", code:"YE", iso3:"YEM", dial:"+967", group:"arab"},
+    {name:"Oman", code:"OM", iso3:"OMN", dial:"+968", group:"arab"},
+    {name:"Qatar", code:"QA", iso3:"QAT", dial:"+974", group:"arab"},
+    {name:"Bahrein", code:"BH", iso3:"BHR", dial:"+973", group:"arab"},
+    {name:"Afrique du Sud", code:"ZA", iso3:"ZAF", dial:"+27", group:"africa"},
+    {name:"Angola", code:"AO", iso3:"AGO", dial:"+244", group:"africa"},
+    {name:"Benin", code:"BJ", iso3:"BEN", dial:"+229", group:"africa"},
+    {name:"Botswana", code:"BW", iso3:"BWA", dial:"+267", group:"africa"},
+    {name:"Burkina Faso", code:"BF", iso3:"BFA", dial:"+226", group:"africa"},
+    {name:"Burundi", code:"BI", iso3:"BDI", dial:"+257", group:"africa"},
+    {name:"Cap-Vert", code:"CV", iso3:"CPV", dial:"+238", group:"africa"},
+    {name:"Cameroun", code:"CM", iso3:"CMR", dial:"+237", group:"africa"},
+    {name:"Centrafrique", code:"CF", iso3:"CAF", dial:"+236", group:"africa"},
+    {name:"Tchad", code:"TD", iso3:"TCD", dial:"+235", group:"africa"},
+    {name:"Congo", code:"CG", iso3:"COG", dial:"+242", group:"africa"},
+    {name:"RD Congo", code:"CD", iso3:"COD", dial:"+243", group:"africa"},
+    {name:"Cote d'Ivoire", code:"CI", iso3:"CIV", dial:"+225", group:"africa"},
+    {name:"Erythree", code:"ER", iso3:"ERI", dial:"+291", group:"africa"},
+    {name:"Eswatini", code:"SZ", iso3:"SWZ", dial:"+268", group:"africa"},
+    {name:"Ethiopie", code:"ET", iso3:"ETH", dial:"+251", group:"africa"},
+    {name:"Gabon", code:"GA", iso3:"GAB", dial:"+241", group:"africa"},
+    {name:"Gambie", code:"GM", iso3:"GMB", dial:"+220", group:"africa"},
+    {name:"Ghana", code:"GH", iso3:"GHA", dial:"+233", group:"africa"},
+    {name:"Guinee", code:"GN", iso3:"GIN", dial:"+224", group:"africa"},
+    {name:"Guinee-Bissau", code:"GW", iso3:"GNB", dial:"+245", group:"africa"},
+    {name:"Guinee equatoriale", code:"GQ", iso3:"GNQ", dial:"+240", group:"africa"},
+    {name:"Kenya", code:"KE", iso3:"KEN", dial:"+254", group:"africa"},
+    {name:"Lesotho", code:"LS", iso3:"LSO", dial:"+266", group:"africa"},
+    {name:"Liberia", code:"LR", iso3:"LBR", dial:"+231", group:"africa"},
+    {name:"Madagascar", code:"MG", iso3:"MDG", dial:"+261", group:"africa"},
+    {name:"Malawi", code:"MW", iso3:"MWI", dial:"+265", group:"africa"},
+    {name:"Mali", code:"ML", iso3:"MLI", dial:"+223", group:"africa"},
+    {name:"Maurice", code:"MU", iso3:"MUS", dial:"+230", group:"africa"},
+    {name:"Mozambique", code:"MZ", iso3:"MOZ", dial:"+258", group:"africa"},
+    {name:"Namibie", code:"NA", iso3:"NAM", dial:"+264", group:"africa"},
+    {name:"Niger", code:"NE", iso3:"NER", dial:"+227", group:"africa"},
+    {name:"Nigeria", code:"NG", iso3:"NGA", dial:"+234", group:"africa"},
+    {name:"Ouganda", code:"UG", iso3:"UGA", dial:"+256", group:"africa"},
+    {name:"Rwanda", code:"RW", iso3:"RWA", dial:"+250", group:"africa"},
+    {name:"Sao Tome-et-Principe", code:"ST", iso3:"STP", dial:"+239", group:"africa"},
+    {name:"Senegal", code:"SN", iso3:"SEN", dial:"+221", group:"africa"},
+    {name:"Seychelles", code:"SC", iso3:"SYC", dial:"+248", group:"africa"},
+    {name:"Sierra Leone", code:"SL", iso3:"SLE", dial:"+232", group:"africa"},
+    {name:"Soudan du Sud", code:"SS", iso3:"SSD", dial:"+211", group:"africa"},
+    {name:"Tanzanie", code:"TZ", iso3:"TZA", dial:"+255", group:"africa"},
+    {name:"Togo", code:"TG", iso3:"TGO", dial:"+228", group:"africa"},
+    {name:"Zambie", code:"ZM", iso3:"ZMB", dial:"+260", group:"africa"},
+    {name:"Zimbabwe", code:"ZW", iso3:"ZWE", dial:"+263", group:"africa"}
   ];
 
   function enhanceForm(form){
@@ -407,49 +406,74 @@ addEventListener('scroll', () => { topBtn.classList.toggle('show', scrollY > 500
     const countryLabel = document.createElement('label');
     countryLabel.innerHTML = '<span>Pays</span>';
     const countrySel = document.createElement('select'); countrySel.name='pays_select';
-    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.code; o.textContent=c.name; o.dataset.dial=c.dial; o.dataset.name=c.name; if(c.code==='DZ') o.selected=true; countrySel.appendChild(o); });
+    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.code; o.textContent=c.name; o.dataset.dial=c.dial; o.dataset.name=c.name; o.dataset.iso3=c.iso3; if(c.code==='DZ') o.selected=true; countrySel.appendChild(o); });
     countryLabel.appendChild(countrySel);
 
     const wilayaLabel = document.createElement('label');
-    wilayaLabel.innerHTML = '<span>Wilaya (Alg?rie)</span>';
+    wilayaLabel.innerHTML = '<span>Wilaya (Algerie)</span>';
     const wilayaSel = document.createElement('select'); wilayaSel.name='wilaya_select';
-    const empty = document.createElement('option'); empty.value=''; empty.textContent='S?lectionnez une wilaya'; wilayaSel.appendChild(empty);
+    const empty = document.createElement('option'); empty.value=''; empty.textContent='Selectionnez une wilaya'; wilayaSel.appendChild(empty);
     WILAYAS.forEach(w=>{ const o=document.createElement('option'); o.value=w; o.textContent=w; wilayaSel.appendChild(o); });
     wilayaLabel.appendChild(wilayaSel);
 
-    const dialLabel = document.createElement('label');
-    dialLabel.innerHTML = '<span>Indicatif</span>';
+    // phone row: indicative + number
+    const phoneLabel = document.createElement('label');
+    phoneLabel.className = 'full';
+    phoneLabel.innerHTML = '<span>Telephone</span>';
+    const phoneRow = document.createElement('div');
+    phoneRow.style.display = 'grid';
+    phoneRow.style.gridTemplateColumns = '170px 1fr';
+    phoneRow.style.gap = '10px';
     const dialSel = document.createElement('select'); dialSel.name='indicatif';
-    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.dial; o.textContent=c.name + ' ('+c.dial+')'; if(c.code==='DZ') o.selected=true; dialSel.appendChild(o); });
-    dialLabel.appendChild(dialSel);
+    dialSel.style.fontWeight = '700';
+    COUNTRIES.forEach(c=>{ const o=document.createElement('option'); o.value=c.dial; o.textContent=c.iso3 + ' ' + c.dial; o.dataset.code=c.code; if(c.code==='DZ') o.selected=true; dialSel.appendChild(o); });
+    // move existing tel input into row
+    const telWrap = document.createElement('div');
+    if (telInput) {
+      telInput.style.width='100%';
+      telInput.placeholder = 'Numero de telephone';
+      telWrap.appendChild(telInput);
+    }
+    phoneRow.append(dialSel, telWrap);
+    phoneLabel.appendChild(phoneRow);
+
+    // replace original telephone label
+    const telLabel = telInput ? telInput.closest('label') : null;
 
     // hide original pays input but keep it for submission
     paysInput.type = 'hidden';
-    paysInput.value = 'Alg?rie';
+    paysInput.value = 'Algerie';
     const paysLabel = paysInput.closest('label');
     if (paysLabel) { paysLabel.style.display='none'; paysLabel.after(wrap); } else { paysInput.after(wrap); }
-    wrap.append(countryLabel, wilayaLabel, dialLabel);
+    wrap.append(countryLabel, wilayaLabel);
+
+    if (telLabel) { telLabel.replaceWith(phoneLabel); }
 
     function sync(){
       const code = countrySel.value;
       const c = COUNTRIES.find(x=>x.code===code) || COUNTRIES[0];
       wilayaLabel.style.display = code==='DZ' ? '' : 'none';
       dialSel.value = c.dial;
+      // ensure dialSel shows matching code
+      for (const o of dialSel.options) { if (o.dataset.code===code) { dialSel.value = o.value; break; } }
       if (code==='DZ') {
-        paysInput.value = wilayaSel.value ? ('Alg?rie - ' + wilayaSel.value) : 'Alg?rie';
+        paysInput.value = wilayaSel.value ? ('Algerie - ' + wilayaSel.value) : 'Algerie';
       } else {
         paysInput.value = c.name;
       }
-      // prefix phone if empty
       if (telInput && !telInput.value.trim()) telInput.value = c.dial + ' ';
     }
     countrySel.addEventListener('change', sync);
     wilayaSel.addEventListener('change', sync);
     dialSel.addEventListener('change', ()=>{
+      const opt = dialSel.options[dialSel.selectedIndex];
+      const dial = dialSel.value;
+      // sync country select if matching
+      if (opt && opt.dataset.code) { countrySel.value = opt.dataset.code; sync(); }
       if (telInput) {
         const v = telInput.value.trim();
         const m = v.match(/^\+\d+\s*/);
-        telInput.value = dialSel.value + ' ' + (m ? v.slice(m[0].length) : v.replace(/^\+?\d*\s*/,''));
+        telInput.value = dial + ' ' + (m ? v.slice(m[0].length) : v.replace(/^\+?\d*\s*/,''));
         telInput.focus();
       }
     });
