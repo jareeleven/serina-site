@@ -171,6 +171,41 @@ if (!reduce) addEventListener('scroll', () => $$('.orbit, .panel').forEach(x => 
   const r = x.getBoundingClientRect(); x.style.translate = `0 ${Math.max(-30, Math.min(30, (r.top + r.height / 2 - innerHeight / 2) * -.06))}px`;
 }), { passive: true });
 
+
+/* Theme toggle (dark/light/auto) */
+const themeBtn = document.createElement('button');
+themeBtn.className = 'theme-toggle';
+themeBtn.type = 'button';
+themeBtn.setAttribute('aria-label','Changer le th?me');
+const applyThemeIcon = () => {
+  const t = document.documentElement.dataset.theme;
+  themeBtn.textContent = t === 'dark' ? '??' : t === 'light' ? '??' : '?';
+  themeBtn.title = t === 'dark' ? 'Mode clair' : t === 'light' ? 'Mode sombre' : 'Th?me auto';
+};
+const savedTheme = store(localStorage, 'theme');
+if (savedTheme === 'dark' || savedTheme === 'light') document.documentElement.dataset.theme = savedTheme;
+applyThemeIcon();
+const burgerBtn = document.querySelector('.burger');
+if (burgerBtn && burgerBtn.parentNode) burgerBtn.parentNode.insertBefore(themeBtn, burgerBtn);
+themeBtn.addEventListener('click', () => {
+  const cur = document.documentElement.dataset.theme;
+  const next = cur === 'dark' ? 'light' : cur === 'light' ? '' : 'dark';
+  if (next) { document.documentElement.dataset.theme = next; store(localStorage,'theme',next); }
+  else { delete document.documentElement.dataset.theme; try{localStorage.removeItem('theme')}catch{} }
+  applyThemeIcon();
+});
+
+/* WhatsApp floating contact */
+const wa = document.createElement('a');
+wa.className = 'wa-float';
+wa.href = 'https://wa.me/213560068647';
+wa.target = '_blank';
+wa.rel = 'noopener';
+wa.setAttribute('aria-label','WhatsApp');
+wa.textContent = '?';
+wa.title = 'WhatsApp';
+document.body.appendChild(wa);
+
 /* PWA install prompt (theme installable) */
 let deferredPrompt;
 const installBtn = document.createElement('button');
